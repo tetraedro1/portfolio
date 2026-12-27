@@ -130,6 +130,13 @@ export class Route {
     return this;
   }
 
+  /** One of the drawings, or nothing if there is none with that name. */
+  artOf(name: string, x: number, y: number, size: number, backwards = false): this {
+    if (!Object.hasOwn(DRAWINGS, name)) return this;
+    const strokes = DRAWINGS[name as DrawingId];
+    return this.art(backwards ? strokes.map((s) => s.toReversed()) : strokes, x, y, size);
+  }
+
   mark(name: string, draw: () => void): this {
     const start = this.x.length;
     draw();

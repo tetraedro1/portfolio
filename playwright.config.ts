@@ -1,18 +1,31 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+const CI = Boolean(process.env.CI);
+
+// painting the ink without a graphics card is ten times slower
+const GRAPHICS_CARD = {
+  channel: 'chromium',
+  launchOptions: { args: ['--enable-gpu', '--ignore-gpu-blocklist'] },
+};
 
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  forbidOnly: Boolean(process.env.CI),
-  retries: 0,
+  forbidOnly: CI,
+  workers: CI ? 2 : 6,
+  timeout: CI ? 60_000 : 20_000,
   reporter: [['line']],
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: 'retain-on-failure',
+    ...(CI ? {} : GRAPHICS_CARD),
+  },
   webServer: {
     command: `npx vite build && npx vite preview --port ${PORT} --strictPort`,
     port: PORT,
     reuseExistingServer: false,
+    env: { PORTFOLIO_PROFILE: 'tests/fixtures/profile.json' },
   },
   projects: [
     {

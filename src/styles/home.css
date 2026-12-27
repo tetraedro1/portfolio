@@ -1,0 +1,215 @@
+#inicio .side {
+  align-content: end;
+  gap: 14px;
+  padding-bottom: 44px;
+}
+
+#motion-switch {
+  justify-self: start;
+}
+
+.cover {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+  gap: 0 40px;
+  align-content: stretch;
+  max-width: 1400px;
+  padding-top: 40px;
+  padding-bottom: 28px;
+}
+
+.say {
+  display: grid;
+  gap: 22px;
+  align-content: center;
+  padding-bottom: 50px;
+}
+
+#name {
+  width: min(100%, 560px);
+  color: var(--blue);
+  font-size: 64px;
+  line-height: 1;
+}
+
+.js #name {
+  aspect-ratio: 760 / 372;
+  color: transparent;
+  font-size: 1px;
+}
+
+.say h2 {
+  font-size: clamp(28px, 2.9vw, 42px);
+}
+
+#fix {
+  position: relative;
+  white-space: nowrap;
+}
+
+#wrong {
+  color: var(--soft);
+}
+
+.js #wrong {
+  text-decoration: none;
+}
+
+#fix .hand {
+  --size: 19;
+}
+
+.js #fix .hand {
+  display: inline-block;
+  width: 66px;
+  margin: -20px 0 -4px 6px;
+  vertical-align: -15px;
+}
+
+.say p {
+  max-width: 46ch;
+  font-size: 18px;
+}
+
+/* the network: labels here, circles and connections drawn by the pen */
+.js #net {
+  position: relative;
+  min-height: clamp(600px, calc(100svh - 126px), 760px);
+}
+
+.js .layer h3,
+.js .node {
+  position: absolute;
+}
+
+.layer h3 {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.js .layer h3 {
+  z-index: 4;
+  padding-inline: 4px;
+  background: #fff;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.node {
+  color: var(--ink);
+  font-weight: 640;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.js .node {
+  display: grid;
+  justify-items: center;
+  width: 158px;
+  margin-left: -79px;
+  text-align: center;
+}
+
+.js .node span,
+.js .node small {
+  position: relative;
+  z-index: 4;
+  padding-inline: 3px;
+  background: #fff;
+}
+
+.node small {
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.node:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#drawer {
+  grid-column: 2;
+  justify-self: end;
+}
+
+@media (min-width: 900px) and (max-width: 1279px) {
+  .cover {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    gap: 0 20px;
+  }
+
+  .js .node {
+    width: 124px;
+    margin-left: -62px;
+    font-size: 15px;
+  }
+
+  .node small {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 1700px) {
+  .cover {
+    max-width: 1600px;
+  }
+}
+
+@media (max-width: 899px) {
+  .cover {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding-top: 26px;
+  }
+
+  .say {
+    gap: 16px;
+    padding: 0;
+  }
+
+  #name {
+    width: min(100%, 360px);
+  }
+
+  #fix .hand {
+    --size: 13;
+  }
+
+  .js #fix .hand {
+    width: 46px;
+    vertical-align: -10px;
+  }
+
+  .say p {
+    font-size: 16px;
+  }
+
+  .js #net {
+    height: 730px;
+  }
+
+  .js .layer h3 {
+    transform: none;
+    padding-inline: 0 6px;
+  }
+
+  .js .node {
+    width: 106px;
+    margin-left: -53px;
+    font-size: 14px;
+  }
+
+  .node small {
+    font-size: 13px;
+  }
+
+  #drawer {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  #inicio .side {
+    padding-bottom: 30px;
+  }
+}

@@ -1,0 +1,42 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { Plugin } from 'vite';
+import type { Profile } from '../src/content/types';
+import { renderPage } from '../src/render/page';
+
+/** Runs before the first paint, so the sheets that are not open never flash. */
+const EARLY = "document.documentElement.classList.add('js')";
+
+const POLICY = [
+  "default-src 'none'",
+  `script-src 'self' 'sha256-${createHash('sha256').update(EARLY).digest('base64')}'`,
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "media-src 'self' blob:",
+  "frame-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
+
+/** Turns the typed content into the HTML that is served. */
+export function pagePlugin(): Plugin {
+  const file = process.env.PORTFOLIO_PROFILE ?? 'src/content/profile.json';
+  return {
+    name: 'portfolio-page',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html, { server }) {
+        const profile = JSON.parse(readFileSync(file, 'utf8')) as Profile;
+        // Vite's development server adds its own inline styles and scripts
+        const policy = server
+          ? ''
+          : `<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`;
+        return html
+          .replace('<!-- head -->', () => `${policy}<script>${EARLY}</script>`)
+          .replace('<!-- page -->', () => renderPage(profile));
+      },
+    },
+  };
+}

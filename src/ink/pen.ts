@@ -1,6 +1,8 @@
 import { FlatSurface } from './flat';
 import { firstDifference, join, type Line, measure, slice } from './measure';
+import { Pace } from './pace';
 import type { Route } from './route';
+import { amendTime, type Run, writingTime } from './run';
 import { Springs } from './springs';
 import { STRIDE, type Surface } from './surface';
 import { WebGLSurface } from './webgl';
@@ -9,22 +11,6 @@ import { clamp, easeInOut, easeOut, mix } from '../util/math';
 /** The canvas is this much taller than the window at each end, so scrolling is free. */
 const SPARE = 320;
 const FALL_SECONDS = 2.4;
-
-/** The stretch of the line on the paper going from [from0, to0] to [from1, to1]. */
-interface Run {
-  elapsed: number;
-  duration: number;
-  from0: number;
-  to0: number;
-  from1: number;
-  to1: number;
-  /** The sheet we are travelling to: replaces the joined line when it ends. */
-  then?: Line;
-  /** Something changed on that sheet meanwhile: draw it from this length on. */
-  rest?: number;
-}
-
-const writingTime = (length: number) => clamp(length * 0.34, 900, 3400);
 
 /**
  * One pen and one line. What you see is a stretch of that line, so changing
@@ -49,6 +35,7 @@ export class Pen {
   private readonly springs: Springs;
   private readonly surface: Surface;
   private readonly pointer = { x: -1e4, y: -1e4, force: 0 };
+  private readonly pace = new Pace();
   private falling = 0;
 
   private top = 0;
@@ -122,7 +109,7 @@ export class Pen {
     this.to = Math.min(next.length, kept, this.run ? this.to : Infinity);
     this.line = next;
     this.from = 0;
-    this.start({ duration: clamp((next.length - this.to) * 1.1, 300, 2200), to1: next.length });
+    this.start({ duration: amendTime(next.length - this.to), to1: next.length });
   }
 
   redrawAll(route: Route): void {
@@ -133,7 +120,7 @@ export class Pen {
   fit(): void {
     const width = document.documentElement.clientWidth;
     const pageHeight = this.page.offsetHeight || innerHeight;
-    const density = Math.min(devicePixelRatio || 1, 2.5);
+    const density = this.pace.struggling ? 1 : Math.min(devicePixelRatio || 1, 2.5);
     this.height = Math.min(innerHeight + SPARE * 2, Math.max(pageHeight, innerHeight));
     const pixels = {
       width: Math.round(width * density),
@@ -230,6 +217,7 @@ export class Pen {
   private readonly frame = (now: number): void => {
     // after a pause the first frame counts as a normal one
     const elapsed = this.lastFrame ? Math.max(0, now - this.lastFrame) / 1000 : 0.016;
+    if (this.lastFrame) this.watchPace(now - this.lastFrame);
     this.lastFrame = now;
     const dt = Math.min(0.04, elapsed);
     this.time += dt;
@@ -241,11 +229,21 @@ export class Pen {
     this.surface.draw(this.points, this.to > this.from ? this.count : 0, this.bare);
     this.canvas.dataset.state = this.run ? 'drawing' : 'done';
 
-    const beating = this.pulse > 0 && !this.still;
-    const active = this.run || swinging || beating || this.falling || this.pointer.force > 0.01;
+    const active =
+      this.run || swinging || this.beating || this.falling || this.pointer.force > 0.01;
     if (active || now < this.awakeUntil) requestAnimationFrame(this.frame);
     else this.looping = false;
   };
+
+  private get beating(): boolean {
+    return this.pulse > 0 && !this.still && !this.pace.struggling;
+  }
+
+  private watchPace(milliseconds: number): void {
+    const before = this.pace.struggling;
+    this.pace.tick(milliseconds);
+    if (this.pace.struggling && !before) this.fit();
+  }
 
   private advance(run: Run, seconds: number): void {
     run.elapsed += seconds * 1000;
@@ -264,8 +262,7 @@ export class Pen {
     this.to = run.then.length;
     if (run.rest === undefined || run.rest >= this.to) return;
     this.to = run.rest;
-    const left = run.then.length - this.to;
-    this.start({ duration: clamp(left * 1.1, 300, 2200), to1: run.then.length });
+    this.start({ duration: amendTime(run.then.length - this.to), to1: run.then.length });
   }
 
   /** Works out where every point is now. True while any of them is still swinging. */
@@ -277,7 +274,7 @@ export class Pen {
     const local = { ...pointer, y: pointer.y + scrollY - this.top };
     const falling = this.falling > 0.4;
     const floor = innerHeight + scrollY - this.top - 8;
-    const beating = this.pulse > 0 && !this.still && !this.run;
+    const beating = this.beating && !this.run;
     const beat = ((this.time * 0.11) % 1) * line.length;
     const part = this.highlighted ? line.parts[this.highlighted] : undefined;
     const thickFrom = part ? at[Math.min(part[0], at.length - 1)] : Infinity;
