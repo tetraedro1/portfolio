@@ -2,6 +2,7 @@ import { ALPHABET } from './alphabet';
 import { DRAWINGS, type DrawingId } from './drawings';
 import type { Dot, Point } from './points';
 import { bezier, smooth } from './smooth';
+import { TAU } from '../util/math';
 
 export const BLUE = 0;
 export const RED = 1;
@@ -24,7 +25,6 @@ interface StrokeOptions {
   wobble?: number;
 }
 
-const TAU = Math.PI * 2;
 /** Width of a space, on the same scale as the alphabet. */
 const SPACE = 5.6;
 /** Distance between baselines, in letter sizes, for a line height of 1. */
