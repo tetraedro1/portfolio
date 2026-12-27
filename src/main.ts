@@ -1,6 +1,7 @@
 import { motion } from './ink/motion';
 import { Pen } from './ink/pen';
 import { $ } from './util/dom';
+import { setUpCases } from './views/case';
 import { setUpHome } from './views/home';
 import { Router } from './views/router';
 
@@ -9,5 +10,6 @@ pen.setStill(!motion.get());
 
 const router = new Router(pen);
 setUpHome(router);
+setUpCases(router);
 router.start();
 document.documentElement.classList.add('ready');

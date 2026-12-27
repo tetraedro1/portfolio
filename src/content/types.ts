@@ -14,3 +14,19 @@ export interface Profile {
   github: string | null;
   linkedin: string | null;
 }
+
+export interface Case {
+  id: CaseId;
+  problem: string;
+  decisions: string[];
+  failure: string;
+  result: string;
+  /** The part of the result that the red pen circles. */
+  proof: string;
+  madeWith: string[];
+  tests: string | null;
+  ai: string[];
+  me: string[];
+  links: { text: string; url: string }[];
+  whyPrivate?: string;
+}

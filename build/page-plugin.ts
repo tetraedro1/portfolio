@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
+import { missing } from '../src/content/missing';
 import type { Profile } from '../src/content/types';
 import { renderPage } from '../src/render/page';
 
@@ -23,19 +24,24 @@ const POLICY = [
 /** Turns the typed content into the HTML that is served. */
 export function pagePlugin(): Plugin {
   const file = process.env.PORTFOLIO_PROFILE ?? 'src/content/profile.json';
+  const readProfile = () => JSON.parse(readFileSync(file, 'utf8')) as Profile;
   return {
     name: 'portfolio-page',
+    buildStart() {
+      const gaps = missing(readProfile());
+      if (process.env.PUBLISH && gaps.length)
+        this.error(`Not ready to publish. Fill in ${file}: ${gaps.join(', ')}`);
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, { server }) {
-        const profile = JSON.parse(readFileSync(file, 'utf8')) as Profile;
         // Vite's development server adds its own inline styles and scripts
         const policy = server
           ? ''
           : `<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`;
         return html
           .replace('<!-- head -->', () => `${policy}<script>${EARLY}</script>`)
-          .replace('<!-- page -->', () => renderPage(profile));
+          .replace('<!-- page -->', () => renderPage(readProfile()));
       },
     },
   };

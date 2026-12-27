@@ -1,8 +1,11 @@
+import { CASES } from '../content/cases';
 import { CLAIM, INTRO, SHEETS } from '../content/site';
-import type { Profile, ViewId } from '../content/types';
+import type { CaseId, Profile, ViewId } from '../content/types';
 import { NAME } from '../ink/drawings';
 import { svgPath } from '../ink/smooth';
 import { LAYERS, NODES } from '../net/network';
+import { renderCase } from './case';
+import { renderCv } from './cv';
 import { esc } from './html';
 
 type SheetId = Exclude<ViewId, 'inicio'>;
@@ -60,16 +63,18 @@ function sheet(id: SheetId, body: string): string {
 </section>`;
 }
 
+const caseBody = (id: CaseId) => renderCase(CASES.find((c) => c.id === id)!);
+
 /** Everything inside <body>: the whole site can be read before any script runs. */
 export function renderPage(profile: Profile): string {
   const bodies: Record<SheetId, string> = {
     piezas: '',
     tique: '',
     taller: '',
-    pantalla: '',
-    bot: '',
-    equipo: '',
-    hoja: '',
+    pantalla: caseBody('pantalla'),
+    bot: caseBody('bot'),
+    equipo: caseBody('equipo'),
+    hoja: renderCv(profile),
     cajon: '',
   };
   const sheets = (Object.keys(bodies) as SheetId[]).map((id) => sheet(id, bodies[id]));
