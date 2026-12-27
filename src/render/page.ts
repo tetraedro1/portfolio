@@ -1,13 +1,17 @@
 import { CASES } from '../content/cases';
+import { INSIDE } from '../content/inside';
 import { CLAIM, INTRO, SHEETS } from '../content/site';
-import type { CaseId, Profile, ViewId } from '../content/types';
+import recording from '../content/recordings/tool.json';
+import type { CaseId, JobId, Profile, ViewId } from '../content/types';
 import { NAME } from '../ink/drawings';
 import { svgPath } from '../ink/smooth';
+import type { Recording } from '../jobs/workshop/recording';
 import { LAYERS, NODES } from '../net/network';
 import { renderCase } from './case';
 import { renderCv } from './cv';
 import { esc } from './html';
-import { renderParts, renderTicket } from './jobs';
+import { renderInside } from './inside';
+import { renderParts, renderTicket, renderWorkshop } from './jobs';
 
 type SheetId = Exclude<ViewId, 'inicio'>;
 
@@ -68,10 +72,11 @@ const caseBody = (id: CaseId) => renderCase(CASES.find((c) => c.id === id)!);
 
 /** Everything inside <body>: the whole site can be read before any script runs. */
 export function renderPage(profile: Profile): string {
+  const inside = (id: JobId) => renderInside(INSIDE[id], profile.github);
   const bodies: Record<SheetId, string> = {
-    piezas: renderParts(),
-    tique: renderTicket(),
-    taller: '',
+    piezas: renderParts() + inside('piezas'),
+    tique: renderTicket() + inside('tique'),
+    taller: renderWorkshop(recording as unknown as Recording) + inside('taller'),
     pantalla: caseBody('pantalla'),
     bot: caseBody('bot'),
     equipo: caseBody('equipo'),

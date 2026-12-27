@@ -1,5 +1,6 @@
 import { showCents } from '../jobs/ticket/money';
 import { TICKET } from '../jobs/ticket/ticket';
+import { modelName, type Recording } from '../jobs/workshop/recording';
 import { esc } from './html';
 
 const NEEDS_SCRIPT = '<noscript><p class="me">Este trabajo necesita JavaScript.</p></noscript>';
@@ -47,5 +48,27 @@ export function renderTicket(): string {
     <div class="act"><button class="btn line" id="to-excel" type="button">Copiar para Excel</button></div>
     <p class="soft">El tique y la lectura son inventados, con un error puesto a propósito.</p>
   </div>
+</div>`;
+}
+
+export function renderWorkshop({ recordedAt, model, steps }: Recording): string {
+  const day = new Date(recordedAt).toLocaleDateString('es-ES', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  });
+  const requests = steps.map((step, i) => {
+    const current = i === steps.length - 1 ? 'aria-current' : '';
+    return `<li><button type="button" ${current}><b>${i ? `Cambio ${i}` : 'Petición'}</b> ${esc(step.request)}</button></li>`;
+  });
+  return `<ol id="requests">${requests.join('')}</ol>
+<div class="act">
+  <button class="btn" id="replay" type="button">Ver cómo se hizo</button>
+  <button class="btn line" id="flip" type="button">Ver el código</button>
+  <button class="link" id="copy-tool" type="button">Copiar el código</button>
+</div>
+<p id="recording-note" class="soft">Grabado el ${day} con ${esc(modelName(model))}. No es en directo: se reproduce cuatro veces más rápido de como pasó. Las tres peticiones son de ejemplo.</p>
+<div id="bench">
+  <pre id="code" tabindex="0" aria-label="Código de la herramienta" hidden></pre>
+  <iframe id="tool" title="Herramienta para repartir gastos" src="tool/${steps.length}.html" loading="lazy" sandbox="allow-scripts allow-forms" allow="clipboard-write"></iframe>
 </div>`;
 }
