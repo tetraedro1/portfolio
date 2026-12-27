@@ -1,0 +1,6 @@
+dist
+.superpowers
+package-lock.json
+src/content/recordings
+test-results
+playwright-report
