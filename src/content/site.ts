@@ -18,8 +18,8 @@ export const SHEETS: Record<
     margin: 'Se va a equivocar. Lo importante es quién lo ve antes.',
   },
   tique: {
-    title: 'Revisar lo que leyó la IA',
-    lead: 'La IA pasó este tique a una tabla y se equivocó en un importe. Encuéntralo y corrígelo: lo que cambies se queda en rojo.',
+    title: 'Revisar lo que lee la IA',
+    lead: 'Imagina que la IA ha pasado este tique a una tabla. Hay un importe mal leído: encuéntralo y corrígelo. Lo que cambies se queda en rojo.',
     margin: 'La suma la hago sin IA: un número no se adivina.',
   },
   taller: {

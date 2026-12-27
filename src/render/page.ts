@@ -7,6 +7,7 @@ import { LAYERS, NODES } from '../net/network';
 import { renderCase } from './case';
 import { renderCv } from './cv';
 import { esc } from './html';
+import { renderParts, renderTicket } from './jobs';
 
 type SheetId = Exclude<ViewId, 'inicio'>;
 
@@ -68,8 +69,8 @@ const caseBody = (id: CaseId) => renderCase(CASES.find((c) => c.id === id)!);
 /** Everything inside <body>: the whole site can be read before any script runs. */
 export function renderPage(profile: Profile): string {
   const bodies: Record<SheetId, string> = {
-    piezas: '',
-    tique: '',
+    piezas: renderParts(),
+    tique: renderTicket(),
     taller: '',
     pantalla: caseBody('pantalla'),
     bot: caseBody('bot'),

@@ -1,0 +1,178 @@
+/* sorting parts */
+#tray {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 440px;
+}
+
+#tray button {
+  position: relative;
+  min-height: 0;
+  aspect-ratio: 1;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  background: #fff;
+}
+
+#tray button:hover {
+  border-color: var(--ink);
+}
+
+#tray canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#tray svg {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 30%;
+  height: 30%;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#tray .mine svg {
+  stroke: var(--red);
+}
+
+#tray .miss {
+  border: 2px dashed var(--red);
+}
+
+#score {
+  min-height: 3em;
+}
+
+#wires {
+  height: 300px;
+}
+
+/* checking a receipt */
+.receipt-and-table {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+}
+
+.receipt {
+  width: min(100%, 300px);
+  margin: 0;
+  padding: 26px 24px 30px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px #0003,
+    0 8px 26px #1a254a24;
+  font:
+    17px/1.5 ui-monospace,
+    Consolas,
+    monospace;
+}
+
+.receipt figcaption {
+  text-align: center;
+}
+
+.receipt b {
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.receipt dl {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.receipt dl div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt .total {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#amounts {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+#amounts th {
+  padding: 0 10px 8px 0;
+  font-weight: 640;
+  text-align: left;
+}
+
+#amounts thead th {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+#amounts tbody th {
+  padding-block: 8px;
+  color: var(--blue);
+  font-weight: 400;
+}
+
+#amounts tbody tr {
+  border-bottom: 1px solid var(--rule);
+}
+
+#amounts tr > :last-child {
+  width: 160px;
+  text-align: right;
+}
+
+#amounts input {
+  border-color: transparent;
+  color: var(--blue);
+  text-align: right;
+}
+
+#amounts input:hover {
+  border-color: var(--field);
+}
+
+#amounts input.mine {
+  color: var(--red);
+}
+
+#sum-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 30px;
+  min-height: 50px;
+}
+
+#sum {
+  margin-left: 10px;
+  font-weight: 640;
+  white-space: nowrap;
+}
+
+#sum-check .hand {
+  --size: 12;
+  flex: 0 0 270px;
+}
+
+@media (max-width: 899px) {
+  .receipt-and-table {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sum-check {
+    justify-content: flex-start;
+  }
+}
