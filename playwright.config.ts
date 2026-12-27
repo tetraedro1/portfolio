@@ -3,11 +3,16 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 4173;
 const CI = Boolean(process.env.CI);
 
+// A sandboxed frame runs in its own process, and Chromium's phone emulation forgets to scale it
+const ARGS = ['--disable-features=IsolateSandboxedIframes'];
+
 // painting the ink without a graphics card is ten times slower
-const GRAPHICS_CARD = {
-  channel: 'chromium',
-  launchOptions: { args: ['--enable-gpu', '--ignore-gpu-blocklist'] },
-};
+const BROWSER = CI
+  ? { launchOptions: { args: ARGS } }
+  : {
+      channel: 'chromium',
+      launchOptions: { args: [...ARGS, '--enable-gpu', '--ignore-gpu-blocklist'] },
+    };
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -19,7 +24,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
-    ...(CI ? {} : GRAPHICS_CARD),
+    ...BROWSER,
   },
   webServer: {
     command: `npx vite build && npx vite preview --port ${PORT} --strictPort`,

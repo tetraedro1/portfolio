@@ -1,0 +1,3273 @@
+{
+"recordedAt": "2026-12-27",
+"model": "claude-sonnet-5-6",
+"steps": [
+{
+"request": "Una herramienta para repartir los gastos de un viaje entre amigos: quién pagó qué y quién debe dinero a quién.",
+"chunks": [
+[
+0,
+"<!DOCTYPE html>"
+],
+[
+65,
+"\n<html lang=\"es\">\n<head>\n<meta"
+],
+[
+136,
+" charset=\"utf-8\">\n<meta name=\"view"
+],
+[
+212,
+"port\" content=\"width=device-width, initial-scale="
+],
+[
+284,
+"1\">\n<title>Gastos del viaje</title"
+],
+[
+356,
+">\n<style>\n  * { box-sizing: border"
+],
+[
+429,
+"-box; }\n  body { margin: 0; pad"
+],
+[
+495,
+"ding: 16px; background: #fff; color:"
+],
+[
+561,
+" #161a26; font: 16px/1.4"
+],
+[
+628,
+" system-ui, sans-serif; }"
+],
+[
+702,
+"\n  h1 { margin: 0 0 4px;"
+],
+[
+783,
+" font-size: 1.35rem; }\n  h2"
+],
+[
+863,
+" { margin: 0 0 8px; font-"
+],
+[
+933,
+"size: 1.05rem; color: #17339"
+],
+[
+1005,
+"e; }\n  main { display: grid; gap"
+],
+[
+1074,
+": 24px; grid-template-columns: rep"
+],
+[
+1144,
+"eat(auto-fit, minmax(min"
+],
+[
+1215,
+"(100%, 250px), 1fr)); marg"
+],
+[
+1298,
+"in-top: 16px; }\n  section { min-"
+],
+[
+1368,
+"width: 0; overflow-wrap: an"
+],
+[
+1439,
+"ywhere; }\n  label { display: block; marg"
+],
+[
+1510,
+"in-bottom: 8px; }\n  input"
+],
+[
+1580,
+":not([type=checkbox]), select { display"
+],
+[
+1653,
+": block; width: 100%; height: 44px;"
+],
+[
+1734,
+" padding: 0 8px; font: inherit;"
+],
+[
+1798,
+" color: inherit; background: #fff; border:"
+],
+[
+1868,
+" 1px solid #767b8c; border-radius:"
+],
+[
+1943,
+" 4px; }\n  button { min-height: 44px"
+],
+[
+2018,
+"; padding: 0 14px; font: inherit;"
+],
+[
+2094,
+" color: #fff; background: #17339e; border: "
+],
+[
+2169,
+"1px solid #17339e; border-radius: "
+],
+[
+2249,
+"4px; cursor: pointer; }\n  "
+],
+[
+2327,
+"button.secondary { color: #17339e; background"
+],
+[
+2406,
+": #fff; }\n  fieldset { marg"
+],
+[
+2484,
+"in: 0 0 8px; padding: "
+],
+[
+2563,
+"0 8px; border: 1px solid #c"
+],
+[
+2641,
+"9ccd6; border-radius: 4px;"
+],
+[
+2712,
+" }\n  fieldset label { display: inline-flex"
+],
+[
+2787,
+"; align-items: center; gap: 6px; min-"
+],
+[
+2858,
+"height: 44px; margin: 0 12px 0"
+],
+[
+2931,
+" 0; }\n  input[type=checkbox] {"
+],
+[
+3006,
+" width: 20px; height: 20px; accent-color"
+],
+[
+3077,
+": #17339e; }\n  ul { list-style"
+],
+[
+3150,
+": none; margin: 0 0 12px;"
+],
+[
+3220,
+" padding: 0; }\n  li { display: fl"
+],
+[
+3290,
+"ex; justify-content: space-between; align-items"
+],
+[
+3364,
+": center; gap: 8px; padding: "
+],
+[
+3435,
+"6px 0; border-bottom: 1px"
+],
+[
+3511,
+" solid #dde0e8; }\n  li span {"
+],
+[
+3582,
+" min-width: 0; }\n  #message { min"
+],
+[
+3653,
+"-height: 1.4em; margin: 8"
+],
+[
+3723,
+"px 0 0; color: #17339e; font"
+],
+[
+3793,
+"-weight: 600; }\n</style>\n</"
+],
+[
+3863,
+"head>\n<body>\n<h1>Gastos"
+],
+[
+3948,
+" del viaje</h1>\n<div id=\"total\""
+],
+[
+4015,
+"></div>\n<p id=\"message\" role=\"status\""
+],
+[
+4084,
+"></p>\n<main>\n  <section>\n    "
+],
+[
+4152,
+"<h2>Quién paga a quién</h"
+],
+[
+4221,
+"2>\n    <ul id=\"settlements\"></"
+],
+[
+4300,
+"ul>\n    <h2>Saldo de cada pers"
+],
+[
+4381,
+"ona</h2>\n    <ul id=\"balances\""
+],
+[
+4451,
+"></ul>\n  </section>\n  <section>"
+],
+[
+4524,
+"\n    <h2>Nuevo gasto"
+],
+[
+4599,
+"</h2>\n    <label>Concepto <"
+],
+[
+4662,
+"input id=\"concept\" maxlength=\"60\"></"
+],
+[
+4734,
+"label>\n    <label>Importe en euros <input"
+],
+[
+4816,
+" id=\"amount\" inputmode=\"decimal\""
+],
+[
+4884,
+" placeholder=\"0,00\"></label>"
+],
+[
+4951,
+"\n    <label>Pagado por <select"
+],
+[
+5018,
+" id=\"payer\"></select></label>\n    "
+],
+[
+5095,
+"<fieldset id=\"participants\"></field"
+],
+[
+5171,
+"set>\n    <button type=\"button\" id=\"addEx"
+],
+[
+5258,
+"pense\">Añadir gasto</button>"
+],
+[
+5318,
+"\n  </section>\n  <section>\n    <h2"
+],
+[
+5384,
+">Gastos anotados</h2>\n    "
+],
+[
+5450,
+"<ul id=\"expenses\"></ul>\n    "
+],
+[
+5529,
+"<h2>Amigos</h2>\n    <"
+],
+[
+5608,
+"ul id=\"people\"></ul>\n    <label>N"
+],
+[
+5687,
+"ombre <input id=\"personName\" maxlength=\"30"
+],
+[
+5751,
+"\"></label>\n    <button type=\"button\" id=\""
+],
+[
+5818,
+"addPerson\">Añadir persona</button>"
+],
+[
+5887,
+"\n  </section>\n</main>\n<script>\n  "
+],
+[
+5963,
+"const byId = id => document.getElementById(id);"
+],
+[
+6041,
+"\n  const euros = cents => (cents / 100).to"
+],
+[
+6120,
+"LocaleString('es-ES', { style: "
+],
+[
+6187,
+"'currency', currency: 'EUR' });"
+],
+[
+6253,
+"\n  let people = ['Lucía', '"
+],
+[
+6320,
+"Marcos', 'Nerea', '"
+],
+[
+6398,
+"Pablo'].map((name, index) => ({ id"
+],
+[
+6478,
+": index + 1, name }));\n  let expenses ="
+],
+[
+6557,
+" [\n    { id: 1, concept: '"
+],
+[
+6619,
+"Alojamiento en Cádiz"
+],
+[
+6688,
+"', cents: 32000, payer: 1,"
+],
+[
+6764,
+" shared: [1, 2, 3, 4"
+],
+[
+6839,
+"] },\n    { id: 2, concept: "
+],
+[
+6914,
+"'Gasolina', cents: 7450,"
+],
+[
+6994,
+" payer: 2, shared: [1, "
+],
+[
+7053,
+"2, 3, 4] },\n    {"
+],
+[
+7123,
+" id: 3, concept: 'Cena del"
+],
+[
+7198,
+" sábado', cents: 8695, payer:"
+],
+[
+7274,
+" 3, shared: [1, 3, 4"
+],
+[
+7349,
+"] }\n  ];\n  let nextId = "
+],
+[
+7426,
+"5;\n  const excluded = new Set();\n  "
+],
+[
+7497,
+"const nameOf = id => people.find(person => person."
+],
+[
+7570,
+"id === id).name;\n  const say = text => { byId"
+],
+[
+7644,
+"('message').textContent = text; };\n\n  function element(t"
+],
+[
+7715,
+"ag, text) {\n    const node = document.createElement("
+],
+[
+7787,
+"tag);\n    node.textContent = text;\n    return"
+],
+[
+7859,
+" node;\n  }\n  function addRow(list,"
+],
+[
+7928,
+" text, buttonText, onClick) {"
+],
+[
+7999,
+"\n    const row = element('li', '');"
+],
+[
+8065,
+"\n    row.append(element('span', text));"
+],
+[
+8135,
+"\n    if (buttonText) {\n      const button"
+],
+[
+8217,
+" = element('button', buttonText);\n      button."
+],
+[
+8295,
+"type = 'button';\n      button.className = '"
+],
+[
+8359,
+"secondary';\n      button.onclick = onCl"
+],
+[
+8424,
+"ick;\n      row.append(button);\n    }\n    "
+],
+[
+8502,
+"byId(list).append(row);\n  }\n  function comput"
+],
+[
+8578,
+"eBalances() {\n    const balances = new Map("
+],
+[
+8653,
+"people.map(person => [person.id, 0]));"
+],
+[
+8730,
+"\n    for (const { id, cents, payer, shared"
+],
+[
+8799,
+" } of expenses) {\n      const base = Math"
+],
+[
+8865,
+".floor(cents / shared.length);\n      "
+],
+[
+8933,
+"const remainder = cents % shared.length;"
+],
+[
+9009,
+"\n      balances.set(payer, balances.get(payer"
+],
+[
+9085,
+") + cents);\n      shared.forEach((personId"
+],
+[
+9168,
+", index) => {\n        const extra = (index + id)"
+],
+[
+9239,
+" % shared.length < remainder ? 1 : "
+],
+[
+9309,
+"0;\n        balances.set(personId, balances.get"
+],
+[
+9382,
+"(personId) - base - extra);\n      });\n    }"
+],
+[
+9454,
+"\n    return balances;\n  }\n  function computeSett"
+],
+[
+9526,
+"lements(balances) {\n    const open = [...balances"
+],
+[
+9599,
+"].map(([id, cents]) => ({ id"
+],
+[
+9671,
+", cents }));\n    const transfers = [];"
+],
+[
+9736,
+"\n    while (open.some(entry => entry."
+],
+[
+9800,
+"cents !== 0)) {\n      open.sort"
+],
+[
+9877,
+"((a, b) => a.cents - b.cents);"
+],
+[
+9959,
+"\n      const debtor = open[0], creditor = open"
+],
+[
+10034,
+"[open.length - 1];\n      const cents = Math"
+],
+[
+10106,
+".min(-debtor.cents, creditor.c"
+],
+[
+10181,
+"ents);\n      transfers.push({ from: debtor"
+],
+[
+10251,
+".id, to: creditor.id, cents });\n      "
+],
+[
+10323,
+"debtor.cents += cents;\n      creditor."
+],
+[
+10397,
+"cents -= cents;\n    }\n    return transfers"
+],
+[
+10468,
+";\n  }\n  function render() {\n    const previousP"
+],
+[
+10541,
+"ayer = Number(byId('payer').value);\n    "
+],
+[
+10613,
+"for (const id of ['settlements', 'balances',"
+],
+[
+10686,
+" 'expenses', 'people', 'payer'])"
+],
+[
+10758,
+" byId(id).replaceChildren();\n    byId"
+],
+[
+10831,
+"('participants').replaceChildren(element('legend',"
+],
+[
+10903,
+" 'Se reparte entre'));\n    const"
+],
+[
+10974,
+" balances = computeBalances();\n    byId('"
+],
+[
+11045,
+"total').textContent = 'Total gastado:"
+],
+[
+11118,
+" ' + euros(expenses.reduce(("
+],
+[
+11191,
+"sum, item) => sum + item.cents,"
+],
+[
+11265,
+" 0));\n    const transfers = computeSett"
+],
+[
+11339,
+"lements(balances);\n    transfers.forE"
+],
+[
+11406,
+"ach(t => addRow('settlements', `${"
+],
+[
+11473,
+"nameOf(t.from)} paga ${"
+],
+[
+11538,
+"euros(t.cents)} a ${nameO"
+],
+[
+11617,
+"f(t.to)}`));\n    if (!transf"
+],
+[
+11697,
+"ers.length) addRow('settlements', 'Las"
+],
+[
+11774,
+" cuentas están en paz.');\n    for (const person"
+],
+[
+11846,
+" of people) {\n      const cents = balances.get(person"
+],
+[
+11919,
+".id);\n      const status = cents > 0 ?"
+],
+[
+11988,
+" 'recibe ' + euros(cents) : c"
+],
+[
+12064,
+"ents < 0 ? 'debe ' + euros"
+],
+[
+12136,
+"(-cents) : 'en paz';\n      addR"
+],
+[
+12209,
+"ow('balances', `${person.name}: ${status}"
+],
+[
+12280,
+"`);\n      addRow('people', person.name, '"
+],
+[
+12356,
+"Quitar', () => removePerson(person.id));"
+],
+[
+12425,
+"\n      byId('payer').add(new Option(person."
+],
+[
+12498,
+"name, person.id, false, person.id === previousPay"
+],
+[
+12571,
+"er));\n      const label = element('label', '');\n      const"
+],
+[
+12643,
+" box = element('input', '');\n      box.type = '"
+],
+[
+12716,
+"checkbox';\n      box.value = person.id;"
+],
+[
+12789,
+"\n      box.checked = !excluded.has(person.id"
+],
+[
+12861,
+");\n      box.onchange = () => box.checked "
+],
+[
+12935,
+"? excluded.delete(person.id) : excluded"
+],
+[
+13005,
+".add(person.id);\n      label.append(box, person"
+],
+[
+13079,
+".name);\n      byId('participants').append(label);"
+],
+[
+13150,
+"\n    }\n    for (const item of expenses) {\n      "
+],
+[
+13224,
+"const text = `${item.concept}: ${euros("
+],
+[
+13297,
+"item.cents)}. Pagó ${nameO"
+],
+[
+13368,
+"f(item.payer)}. Entre ${item."
+],
+[
+13441,
+"shared.map(nameOf).join(', ')}"
+],
+[
+13514,
+".`;\n      addRow('expenses', text,"
+],
+[
+13582,
+" 'Borrar', () => {\n        expen"
+],
+[
+13650,
+"ses = expenses.filter(other => other !=="
+],
+[
+13717,
+" item);\n        say('Gasto borrado."
+],
+[
+13790,
+"');\n        render();\n      });\n    }\n    if (!"
+],
+[
+13868,
+"expenses.length) addRow('expenses', '"
+],
+[
+13947,
+"Todavía no hay gastos.');\n  }"
+],
+[
+14021,
+"\n  function removePerson(id) {\n    if (expen"
+],
+[
+14092,
+"ses.some(item => item.payer === id || item.sh"
+],
+[
+14166,
+"ared.includes(id))) {\n      return say(`No"
+],
+[
+14236,
+" se puede quitar a ${nameOf(id)"
+],
+[
+14312,
+"}: figura en algún gasto. Bórralo"
+],
+[
+14384,
+" antes.`);\n    }\n    say(`${n"
+],
+[
+14449,
+"ameOf(id)} ya no está en el gr"
+],
+[
+14513,
+"upo.`);\n    people = people.filter(person"
+],
+[
+14590,
+" => person.id !== id);\n    render();\n  }"
+],
+[
+14665,
+"\n  byId('addExpense').onclick = () => {"
+],
+[
+14741,
+"\n    const concept = byId('concept').value.trim"
+],
+[
+14824,
+"();\n    const match = byId('amount').value.tr"
+],
+[
+14884,
+"im().match(/^(\\d{1,7})"
+],
+[
+14952,
+"(?:[.,](\\d{1,2}"
+],
+[
+15019,
+"))?$/);\n    const cents = match ?"
+],
+[
+15095,
+" Number(match[1]) * 100 + Number((match"
+],
+[
+15175,
+"[2] || '').padEnd(2, '0')"
+],
+[
+15250,
+") : 0;\n    const shared = people.filter"
+],
+[
+15316,
+"(person => !excluded.has(person.id)"
+],
+[
+15386,
+").map(person => person.id);\n    if (!people."
+],
+[
+15461,
+"length) return say('Añade primero a alguna persona"
+],
+[
+15536,
+".');\n    if (!concept) return say('Escrib"
+],
+[
+15612,
+"e el concepto del gasto.');\n    if (!"
+],
+[
+15688,
+"cents) return say('Escribe un importe may"
+],
+[
+15756,
+"or que cero, por ejemplo 12,"
+],
+[
+15825,
+"50.');\n    if (!shared.length) return"
+],
+[
+15894,
+" say('Marca al menos a una persona para el"
+],
+[
+15963,
+" reparto.');\n    expenses.push({ id"
+],
+[
+16043,
+": nextId++, concept, cents, payer:"
+],
+[
+16122,
+" Number(byId('payer').value), shared });\n    by"
+],
+[
+16197,
+"Id('concept').value = byId('amount').value = '"
+],
+[
+16267,
+"';\n    say('Gasto añadido.');\n    "
+],
+[
+16339,
+"render();\n  };\n  byId('addPerson').on"
+],
+[
+16413,
+"click = () => {\n    const name = byId('personName"
+],
+[
+16484,
+"').value.trim();\n    if (!name) return say('"
+],
+[
+16557,
+"Escribe un nombre.');\n    if (people"
+],
+[
+16622,
+".some(person => person.name.toLowerC"
+],
+[
+16690,
+"ase() === name.toLowerCase())) return say('"
+],
+[
+16766,
+"Ese nombre ya está en el grupo.');"
+],
+[
+16840,
+"\n    people.push({ id: nextId++, name });"
+],
+[
+16917,
+"\n    byId('personName').value = '';\n    say("
+],
+[
+16993,
+"`${name} se ha unido al grupo.`);"
+],
+[
+17065,
+"\n    render();\n  };\n  for (const [input, button"
+],
+[
+17136,
+"] of [['concept', 'addExpense'], "
+],
+[
+17208,
+"['amount', 'addExpense'], ['personName"
+],
+[
+17282,
+"', 'addPerson']]) {\n    byId("
+],
+[
+17354,
+"input).onkeydown = event => { if (event.key"
+],
+[
+17427,
+" === 'Enter') byId(button).click(); };"
+],
+[
+17499,
+"\n  }\n  render();\n</script>\n</body>"
+],
+[
+17571,
+"\n</html>"
+]
+]
+},
+{
+"request": "Que se pueda dejar fuera de un gasto a quien no participó.",
+"chunks": [
+[
+0,
+"<!DOCTYPE"
+],
+[
+71,
+" html>\n<html lang=\"es\">\n<head>\n<"
+],
+[
+142,
+"meta charset=\"utf-8\">\n<meta name=\""
+],
+[
+214,
+"viewport\" content=\"width=device-width, initial-sc"
+],
+[
+286,
+"ale=1\">\n<title>Gastos del viaje"
+],
+[
+359,
+"</title>\n<style>\n  * { box-sizing"
+],
+[
+434,
+": border-box; } body { margin: 0; padding"
+],
+[
+503,
+": 16px; background: #fff; color: #161a"
+],
+[
+575,
+"26; font: 16px/1.4 system-ui"
+],
+[
+648,
+", sans-serif; }\n  h1 { margin"
+],
+[
+721,
+": 0 0 4px; font-size: 1."
+],
+[
+795,
+"35rem; } h2 { margin: 0 0"
+],
+[
+866,
+" 8px; font-size: 1.05rem; color"
+],
+[
+938,
+": #17339e; }\n  main { display: grid;"
+],
+[
+1010,
+" gap: 24px; grid-template-columns: rep"
+],
+[
+1083,
+"eat(auto-fit, minmax(min(100"
+],
+[
+1157,
+"%, 250px), 1fr)); margin-top"
+],
+[
+1229,
+": 16px; }\n  section { min-width: 0"
+],
+[
+1301,
+"; overflow-wrap: anywhere; } label"
+],
+[
+1373,
+" { display: block; margin-bottom: 8px;"
+],
+[
+1446,
+" }\n  input:not([type=checkbox]), select"
+],
+[
+1519,
+" { display: block; width: 100%; height: 44px"
+],
+[
+1591,
+"; padding: 0 8px; font: inherit;"
+],
+[
+1664,
+" color: inherit; background: #fff; border: 1"
+],
+[
+1736,
+"px solid #767b8c; border-radius: 4"
+],
+[
+1809,
+"px; }\n  button { min-height: 44px; pad"
+],
+[
+1882,
+"ding: 0 14px; font: inherit; color:"
+],
+[
+1953,
+" #fff; background: #17339e; border: 1px"
+],
+[
+2026,
+" solid #17339e; border-radius: 4px;"
+],
+[
+2099,
+" cursor: pointer; }\n  button.secondary"
+],
+[
+2171,
+" { color: #17339e; background: #fff; }"
+],
+[
+2231,
+"\n  fieldset { min-width: 0; marg"
+],
+[
+2309,
+"in: 0 0 8px; padding: 0 "
+],
+[
+2383,
+"8px; border: 1px solid #c9ccd"
+],
+[
+2456,
+"6; border-radius: 4px; }\n  fie"
+],
+[
+2532,
+"ldset label { display: inline-flex; align-items:"
+],
+[
+2607,
+" center; gap: 6px; min-height: 44px"
+],
+[
+2682,
+"; margin: 0 12px 0 0; }"
+],
+[
+2751,
+"\n  input[type=checkbox] { width: 20px"
+],
+[
+2822,
+"; height: 20px; accent-color: #17339e"
+],
+[
+2897,
+"; }\n  ul { list-style: none; margin:"
+],
+[
+2969,
+" 0 0 12px; padding: 0; }"
+],
+[
+3041,
+"\n  li { display: flex; flex-wrap:"
+],
+[
+3109,
+" wrap; justify-content: flex-end; align-"
+],
+[
+3182,
+"items: center; gap: 8px; padding: 6"
+],
+[
+3257,
+"px 0; border-bottom: 1px solid #"
+],
+[
+3330,
+"dde0e8; }\n  li span { flex: "
+],
+[
+3404,
+"1; min-width: 8em; } li fieldset"
+],
+[
+3476,
+" { width: 100%; margin: 0; }"
+],
+[
+3543,
+"\n  #message { min-height: 1.4em; margin"
+],
+[
+3616,
+": 8px 0 0; color: #17339e;"
+],
+[
+3691,
+" font-weight: 600; }\n</style>\n</head"
+],
+[
+3765,
+">\n<body>\n<h1>Gastos del vi"
+],
+[
+3839,
+"aje</h1>\n<div id=\"total\"></div>"
+],
+[
+3911,
+"\n<p id=\"message\" role=\"status\"></p>\n<"
+],
+[
+3984,
+"main>\n  <section><h2>Quién paga a"
+],
+[
+4056,
+" quién</h2><ul id=\"settlements\"></"
+],
+[
+4129,
+"ul><h2>Saldo de cada persona</h"
+],
+[
+4203,
+"2><ul id=\"balances\"></ul></section>"
+],
+[
+4274,
+"\n  <section>\n    <h2>Nuevo g"
+],
+[
+4347,
+"asto</h2>\n    <label>Concepto <"
+],
+[
+4418,
+"input id=\"concept\" maxlength=\"60\"></label>"
+],
+[
+4501,
+"\n    <label>Importe en euros <input id=\"am"
+],
+[
+4564,
+"ount\" inputmode=\"decimal\" placeholder=\""
+],
+[
+4638,
+"0,00\"></label>\n    <label>Pagado"
+],
+[
+4708,
+" por <select id=\"payer\"></select></label>\n    <"
+],
+[
+4781,
+"fieldset id=\"participants\"></fieldset>"
+],
+[
+4854,
+"\n    <button type=\"button\" id=\"addExpense\">Añ"
+],
+[
+4927,
+"adir gasto</button>\n  </section>\n  <"
+],
+[
+4999,
+"section>\n    <h2>Gastos anotados</"
+],
+[
+5072,
+"h2><ul id=\"expenses\"></ul>"
+],
+[
+5143,
+"\n    <h2>Amigos</h2><ul id"
+],
+[
+5217,
+"=\"people\"></ul>\n    <label>Nombre"
+],
+[
+5289,
+" <input id=\"personName\" maxlength=\"30\"></label"
+],
+[
+5361,
+">\n    <button type=\"button\" id=\"addPerson\">"
+],
+[
+5434,
+"Añadir persona</button>\n  </section>\n</"
+],
+[
+5506,
+"main>\n<script>\n  const byId = id => document."
+],
+[
+5587,
+"getElementById(id);\n  const euros = cents =>"
+],
+[
+5653,
+" (cents / 100).toLocaleString('es-"
+],
+[
+5725,
+"ES', { style: 'currency', currency: '"
+],
+[
+5796,
+"EUR' });\n  let people = ['Lucía"
+],
+[
+5869,
+"', 'Marcos', 'Nerea', "
+],
+[
+5941,
+"'Pablo'].map((name, index) => ({"
+],
+[
+6014,
+" id: index + 1, name }));\n  let expen"
+],
+[
+6086,
+"ses = [\n    { id: 1, concept: '"
+],
+[
+6158,
+"Alojamiento en Cádiz', cents:"
+],
+[
+6231,
+" 32000, payer: 1, shared: [1,"
+],
+[
+6303,
+" 2, 3, 4] },\n    { id: "
+],
+[
+6377,
+"2, concept: 'Gasolina', cents:"
+],
+[
+6448,
+" 7450, payer: 2, shared: [1,"
+],
+[
+6522,
+" 2, 3, 4] },\n    { id: "
+],
+[
+6594,
+"3, concept: 'Cena del sábado', c"
+],
+[
+6668,
+"ents: 8695, payer: 3, shared: ["
+],
+[
+6739,
+"1, 3, 4] }\n  ];\n  let"
+],
+[
+6817,
+" nextId = 5, editingId = null;\n  const"
+],
+[
+6884,
+" excluded = new Set();\n  const nameOf ="
+],
+[
+6956,
+" id => people.find(person => person.id === id).name;"
+],
+[
+7029,
+"\n  const say = text => { byId('message').textContent"
+],
+[
+7102,
+" = text; };\n  const element = (tag, text) =>"
+],
+[
+7174,
+" Object.assign(document.createElement(tag), {"
+],
+[
+7251,
+" textContent: text });\n\n  function addRow(list, text"
+],
+[
+7320,
+", ...actions) {\n    const row = element('li',"
+],
+[
+7392,
+" '');\n    row.append(element('span', text));"
+],
+[
+7455,
+"\n    for (const [buttonText, onClick,"
+],
+[
+7528,
+" id = ''] of actions) {\n      row.append("
+],
+[
+7600,
+"Object.assign(element('button', buttonText), {"
+],
+[
+7676,
+" type: 'button', className: 'secondary', oncl"
+],
+[
+7750,
+"ick: onClick, id }));\n    }\n    byId"
+],
+[
+7829,
+"(list).append(row);\n    return row;\n  }"
+],
+[
+7899,
+"\n  function checkbox(person, checked, onChange,"
+],
+[
+7971,
+" id = '') {\n    const label = element('label', '');"
+],
+[
+8044,
+"\n    const box = Object.assign(element('input', "
+],
+[
+8114,
+"''), { type: 'checkbox', checked, id"
+],
+[
+8190,
+" });\n    box.onchange = () => onChange(box"
+],
+[
+8261,
+");\n    label.append(box, person.name);\n    return"
+],
+[
+8333,
+" label;\n  }\n  function computeBalances() {"
+],
+[
+8408,
+"\n    const balances = new Map(people.map(person => ["
+],
+[
+8479,
+"person.id, 0]));\n    for (const { id,"
+],
+[
+8550,
+" cents, payer, shared } of expenses) {"
+],
+[
+8623,
+"\n      const base = Math.floor(cents / shared."
+],
+[
+8696,
+"length), remainder = cents % shared.length;\n      "
+],
+[
+8768,
+"balances.set(payer, balances.get(payer)"
+],
+[
+8841,
+" + cents);\n      shared.forEach((personId,"
+],
+[
+8913,
+" index) => {\n        const extra = (index + id) %"
+],
+[
+8985,
+" shared.length < remainder ? 1 : 0"
+],
+[
+9057,
+";\n        balances.set(personId, balances.get("
+],
+[
+9130,
+"personId) - base - extra);\n      });\n    }"
+],
+[
+9202,
+"\n    return balances;\n  }\n  function computeSettl"
+],
+[
+9275,
+"ements(balances) {\n    const open = [...balances]."
+],
+[
+9353,
+"map(([id, cents]) => ({ id, c"
+],
+[
+9420,
+"ents }));\n    const transfers = [];\n    while ("
+],
+[
+9492,
+"open.some(entry => entry.cents !== 0"
+],
+[
+9565,
+")) {\n      open.sort((a, b) => a"
+],
+[
+9637,
+".cents - b.cents);\n      const debtor ="
+],
+[
+9710,
+" open[0], creditor = open[open.length - 1"
+],
+[
+9781,
+"];\n      const cents = Math.min(-debtor"
+],
+[
+9856,
+".cents, creditor.cents);\n      transfers"
+],
+[
+9927,
+".push({ from: debtor.id, to: credit"
+],
+[
+10000,
+"or.id, cents });\n      debtor.cents +="
+],
+[
+10072,
+" cents;\n      creditor.cents -= cents;"
+],
+[
+10146,
+"\n    }\n    return transfers;\n  }\n  function"
+],
+[
+10218,
+" changeShare(item, person, box) {\n    if ("
+],
+[
+10290,
+"!box.checked && item.shared.length === 1)"
+],
+[
+10366,
+" {\n      box.checked = true;\n      return say('El"
+],
+[
+10436,
+" gasto tiene que repartirse al menos ent"
+],
+[
+10505,
+"re una persona.');\n    }\n    item.sh"
+],
+[
+10587,
+"ared = people.filter(other => other === person ?"
+],
+[
+10648,
+" box.checked : item.shared.includes(other"
+],
+[
+10713,
+".id)).map(other => other.id);\n    say"
+],
+[
+10790,
+"(`${person.name} ${box.checked ? "
+],
+[
+10872,
+"'entra en' : 'queda fuera de'"
+],
+[
+10939,
+"} «${item.concept}».`);\n    render"
+],
+[
+11006,
+"();\n    byId(box.id).focus();"
+],
+[
+11074,
+"\n  }\n  function addExpenseRow(item"
+],
+[
+11148,
+") {\n    const isOpen = item.id === editing"
+],
+[
+11224,
+"Id, buttonId = 'edit-' + item."
+],
+[
+11306,
+"id;\n    const text = `${item.concept}: "
+],
+[
+11377,
+"${euros(item.cents)}. Pagó "
+],
+[
+11451,
+"${nameOf(item.payer)}. Entre"
+],
+[
+11521,
+" ${item.shared.map(nameOf).join("
+],
+[
+11595,
+"', ')}.`;\n    const toggle = () =>"
+],
+[
+11669,
+" { editingId = isOpen ? null : item.id"
+],
+[
+11739,
+"; render(); byId(buttonId).focus();"
+],
+[
+11813,
+" };\n    const remove = () => { expenses = expen"
+],
+[
+11884,
+"ses.filter(other => other !== item); say('G"
+],
+[
+11957,
+"asto borrado.'); render(); };\n    const row"
+],
+[
+12030,
+" = addRow('expenses', text, [isOpen"
+],
+[
+12104,
+" ? 'Cerrar' : 'Repar"
+],
+[
+12175,
+"to', toggle, buttonId], ['Borr"
+],
+[
+12247,
+"ar', remove]);\n    if (!isOpen)"
+],
+[
+12319,
+" return;\n    const editor = element('fieldset', '"
+],
+[
+12392,
+"');\n    editor.append(element('legend', '"
+],
+[
+12466,
+"Quién participó'));\n    for (const person of people) {"
+],
+[
+12535,
+"\n      editor.append(checkbox(person, item."
+],
+[
+12609,
+"shared.includes(person.id), box => changeSh"
+],
+[
+12675,
+"are(item, person, box), `share-${person."
+],
+[
+12740,
+"id}`));\n    }\n    row.append(editor"
+],
+[
+12815,
+");\n  }\n  function render() {\n    const previousP"
+],
+[
+12892,
+"ayer = Number(byId('payer').value);\n    "
+],
+[
+12970,
+"for (const id of ['settlements', 'balances',"
+],
+[
+13043,
+" 'expenses', 'people', 'payer'])"
+],
+[
+13118,
+" byId(id).replaceChildren();\n    byId"
+],
+[
+13189,
+"('participants').replaceChildren(element('legend',"
+],
+[
+13262,
+" 'Se reparte entre'));\n    const balances"
+],
+[
+13342,
+" = computeBalances();\n    byId('total').textCont"
+],
+[
+13406,
+"ent = 'Total gastado: ' + euros("
+],
+[
+13479,
+"expenses.reduce((sum, item) => sum"
+],
+[
+13550,
+" + item.cents, 0));\n    const transfers ="
+],
+[
+13631,
+" computeSettlements(balances);\n    transfers."
+],
+[
+13696,
+"forEach(t => addRow('settlements', `${"
+],
+[
+13770,
+"nameOf(t.from)} paga ${euros"
+],
+[
+13842,
+"(t.cents)} a ${nameOf(t"
+],
+[
+13914,
+".to)}`));\n    if (!transfers.length"
+],
+[
+13990,
+") addRow('settlements', 'Las cuent"
+],
+[
+14059,
+"as están en paz.');\n    for (const person of people)"
+],
+[
+14131,
+" {\n      const cents = balances.get(person.id);"
+],
+[
+14204,
+"\n      const status = cents > 0 ? 'rec"
+],
+[
+14328,
+"ibe ' + euros(cents) : cents < 0 ? 'debe"
+],
+[
+14383,
+" ' + euros(-cents) : 'en paz"
+],
+[
+14457,
+"';\n      addRow('balances', `${person.name}"
+],
+[
+14529,
+": ${status}`);\n      addRow('people', person"
+],
+[
+14602,
+".name, ['Quitar', () => removePerson"
+],
+[
+14675,
+"(person.id)]);\n      byId('payer').add"
+],
+[
+14747,
+"(new Option(person.name, person.id, false, person"
+],
+[
+14819,
+".id === previousPayer));\n      byId('participants"
+],
+[
+14892,
+"').append(checkbox(person, !excluded.has"
+],
+[
+14965,
+"(person.id), box => box.checked ? excluded"
+],
+[
+15038,
+".delete(person.id) : excluded.add(person"
+],
+[
+15110,
+".id)));\n    }\n    expenses.forEach"
+],
+[
+15182,
+"(addExpenseRow);\n    if (!expen"
+],
+[
+15254,
+"ses.length) addRow('expenses', 'Tod"
+],
+[
+15327,
+"avía no hay gastos.');\n  }\n  function"
+],
+[
+15400,
+" removePerson(id) {\n    if (expenses."
+],
+[
+15472,
+"some(item => item.payer === id || item.shared."
+],
+[
+15547,
+"includes(id))) return say(`No se puede quit"
+],
+[
+15617,
+"ar a ${nameOf(id)}: figura en"
+],
+[
+15684,
+" algún gasto como pagador o participante.`"
+],
+[
+15754,
+");\n    say(`${nameOf(id)} "
+],
+[
+15828,
+"ya no está en el grupo.`);\n    people = people"
+],
+[
+15902,
+".filter(person => person.id !== id);\n    render"
+],
+[
+15976,
+"();\n  }\n  byId('addExpense').oncl"
+],
+[
+16052,
+"ick = () => {\n    const concept = byId('concept"
+],
+[
+16125,
+"').value.trim();\n    const match = byId('amount"
+],
+[
+16196,
+"').value.trim().match(/^(\\d{1,"
+],
+[
+16270,
+"7})(?:[.,](\\d{1,2}"
+],
+[
+16342,
+"))?$/);\n    const cents = match ? Number"
+],
+[
+16415,
+"(match[1]) * 100 + Number((match["
+],
+[
+16484,
+"2] || '').padEnd(2, '0'))"
+],
+[
+16560,
+" : 0;\n    const shared = people.filter(person"
+],
+[
+16633,
+" => !excluded.has(person.id)).map(person"
+],
+[
+16706,
+" => person.id);\n    if (!people.length) return say"
+],
+[
+16779,
+"('Añade primero a alguna persona.');\n    "
+],
+[
+16851,
+"if (!concept) return say('Escribe el concep"
+],
+[
+16921,
+"to del gasto.');\n    if (!cents) return"
+],
+[
+16996,
+" say('Escribe un importe mayor que cero,"
+],
+[
+17067,
+" por ejemplo 12,50.');\n    if ("
+],
+[
+17140,
+"!shared.length) return say('Marca al menos a"
+],
+[
+17214,
+" una persona para el reparto.');\n    expenses."
+],
+[
+17284,
+"push({ id: nextId++, concept, cents,"
+],
+[
+17364,
+" payer: Number(byId('payer').value), shared"
+],
+[
+17433,
+" });\n    byId('concept').value = byId('amount"
+],
+[
+17513,
+"').value = '';\n    excluded.clear();\n    "
+],
+[
+17581,
+"say('Gasto añadido.');\n    render();"
+],
+[
+17670,
+"\n  };\n  byId('addPerson').onclick = () => {\n    const name ="
+],
+[
+17780,
+" byId('personName').value.trim();\n    if (!"
+],
+[
+17846,
+"name) return say('Escribe un nombre.');"
+],
+[
+17905,
+"\n    if (people.some(person => person.name.toLow"
+],
+[
+17991,
+"erCase() === name.toLowerCase())) return"
+],
+[
+18051,
+" say('Ese nombre ya está en el grupo"
+],
+[
+18118,
+".');\n    people.push({ id: nextId++,"
+],
+[
+18190,
+" name });\n    byId('personName').value = '';\n    "
+],
+[
+18262,
+"say(`${name} se ha unido al grupo."
+],
+[
+18341,
+"`);\n    render();\n  };\n  for (const [input"
+],
+[
+18407,
+", button] of [['concept', 'addExpense'"
+],
+[
+18479,
+"], ['amount', 'addExpense'], ['"
+],
+[
+18551,
+"personName', 'addPerson']]) {\n    by"
+],
+[
+18624,
+"Id(input).onkeydown = event => { if (event"
+],
+[
+18697,
+".key === 'Enter') byId(button).click("
+],
+[
+18769,
+"); };\n  }\n  render();\n</script>\n</body"
+],
+[
+18842,
+">\n</html>"
+]
+]
+},
+{
+"request": "Que salde las deudas con el menor número de pagos posible y se pueda copiar el resultado como texto.",
+"chunks": [
+[
+0,
+"<!DOCTYPE html>"
+],
+[
+61,
+"\n<html lang=\"es\">\n<head>\n<meta"
+],
+[
+134,
+" charset=\"utf-8\"><meta name=\"viewport"
+],
+[
+208,
+"\" content=\"width=device-width, initial-scale=1"
+],
+[
+283,
+"\">\n<title>Gastos del viaje</title>"
+],
+[
+355,
+"\n<style>\n  * { box-sizing: border-"
+],
+[
+429,
+"box; } body { margin: 0; padding: 16"
+],
+[
+502,
+"px; background: #fff; color: #161a26; font"
+],
+[
+577,
+": 16px/1.4 system-ui, sans"
+],
+[
+653,
+"-serif; }\n  h1 { margin: 0"
+],
+[
+735,
+" 0 4px; font-size: 1.35rem"
+],
+[
+800,
+"; } h2 { margin: 0 0 8px"
+],
+[
+887,
+"; font-size: 1.05rem; color: #17"
+],
+[
+957,
+"339e; }\n  main { display: grid; gap:"
+],
+[
+1018,
+" 24px; grid-template-columns: repeat("
+],
+[
+1089,
+"auto-fit, minmax(min(100%, "
+],
+[
+1197,
+"250px), 1fr)); margin-top: 16px; }\n  section { min"
+],
+[
+1264,
+"-width: 0; overflow-wrap: anyw"
+],
+[
+1341,
+"here; } label { display: block; margin-bottom"
+],
+[
+1409,
+": 8px; } [hidden] { display: none;"
+],
+[
+1484,
+" }\n  input:not([type=checkbox]), select"
+],
+[
+1555,
+", textarea { display: block; width: 100%; height"
+],
+[
+1629,
+": 44px; padding: 0 8px; font:"
+],
+[
+1699,
+" inherit; color: inherit; background: #fff;"
+],
+[
+1772,
+" border: 1px solid #767b8c; border-rad"
+],
+[
+1845,
+"ius: 4px; }\n  textarea { height: "
+],
+[
+1916,
+"9em; padding: 8px; }\n  button { min"
+],
+[
+1990,
+"-height: 44px; padding: 0 14px;"
+],
+[
+2064,
+" font: inherit; color: #fff; background: #17"
+],
+[
+2134,
+"339e; border: 1px solid #17339e; border"
+],
+[
+2206,
+"-radius: 4px; cursor: pointer;"
+],
+[
+2278,
+" }\n  button.secondary { color: #17339e;"
+],
+[
+2352,
+" background: #fff; } #copy { margin-bott"
+],
+[
+2424,
+"om: 12px; }\n  fieldset { min-"
+],
+[
+2496,
+"width: 0; margin: 0 0 8px;"
+],
+[
+2568,
+" padding: 0 8px; border: 1px solid"
+],
+[
+2642,
+" #c9ccd6; border-radius: 4px"
+],
+[
+2712,
+"; }\n  fieldset label { display: inline-fl"
+],
+[
+2787,
+"ex; align-items: center; gap: 6px; min"
+],
+[
+2858,
+"-height: 44px; margin: 0 12px "
+],
+[
+2932,
+"0 0; }\n  input[type=checkbox]"
+],
+[
+3002,
+" { width: 20px; height: 20px; accent-"
+],
+[
+3076,
+"color: #17339e; } ul { list-style: none"
+],
+[
+3152,
+"; margin: 0 0 12px; padding: "
+],
+[
+3221,
+"0; }\n  li { display: flex; flex-w"
+],
+[
+3295,
+"rap: wrap; justify-content: flex-end"
+],
+[
+3366,
+"; align-items: center; gap: 8px; padding"
+],
+[
+3438,
+": 6px 0; border-bottom: 1px"
+],
+[
+3564,
+" solid #dde0e8; }\n  li span { flex: 1; min-width: 8em"
+],
+[
+3643,
+"; } li fieldset { width: 100%;"
+],
+[
+3709,
+" margin: 0; } #message { min-height: "
+],
+[
+3789,
+"1.4em; margin: 8px 0 0;"
+],
+[
+3870,
+" color: #17339e; font-weight: 600; }"
+],
+[
+3945,
+"\n</style>\n</head>\n<body>\n<h1"
+],
+[
+4017,
+">Gastos del viaje</h1><div id=\""
+],
+[
+4090,
+"total\"></div><p id=\"message\" role=\"status\"></p"
+],
+[
+4163,
+">\n<main>\n  <section><h2>Quién"
+],
+[
+4236,
+" paga a quién</h2><ul id=\"settlements"
+],
+[
+4308,
+"\"></ul><button type=\"button\" id=\"copy\">"
+],
+[
+4384,
+"Copiar resultado</button>\n    <label id=\"summ"
+],
+[
+4453,
+"aryLabel\" hidden>Resultado en tex"
+],
+[
+4525,
+"to <textarea id=\"summary\" readonly></textar"
+],
+[
+4598,
+"ea></label><h2>Saldo de cada persona"
+],
+[
+4670,
+"</h2><ul id=\"balances\"></ul></section"
+],
+[
+4742,
+">\n  <section><h2>Nuevo gas"
+],
+[
+4815,
+"to</h2><label>Concepto <input id=\"conc"
+],
+[
+4888,
+"ept\" maxlength=\"60\"></label>\n    <label"
+],
+[
+4961,
+">Importe en euros <input id=\"amount\" input"
+],
+[
+5032,
+"mode=\"decimal\" placeholder=\"0,00\""
+],
+[
+5107,
+"></label><label>Pagado por <select id=\"payer"
+],
+[
+5179,
+"\"></select></label>\n    <fieldset id=\"particip"
+],
+[
+5252,
+"ants\"></fieldset><button type=\"button\" id=\"add"
+],
+[
+5324,
+"Expense\">Añadir gasto</button></section>"
+],
+[
+5395,
+"\n  <section><h2>Gastos anotados</"
+],
+[
+5469,
+"h2><ul id=\"expenses\"></ul><h"
+],
+[
+5541,
+"2>Amigos</h2><ul id=\"people\""
+],
+[
+5613,
+"></ul>\n    <label>Nombre <input id"
+],
+[
+5687,
+"=\"personName\" maxlength=\"30\"></label><button type"
+],
+[
+5757,
+"=\"button\" id=\"addPerson\">Añadir persona"
+],
+[
+5830,
+"</button></section>\n</main>\n<script>\n  const"
+],
+[
+5903,
+" byId = id => document.getElementById(id);\n  "
+],
+[
+5976,
+"const euros = cents => (cents / 100).toL"
+],
+[
+6047,
+"ocaleString('es-ES', { style: 'curr"
+],
+[
+6116,
+"ency', currency: 'EUR' });\n  "
+],
+[
+6182,
+"let people = ['Lucía', 'Mar"
+],
+[
+6249,
+"cos', 'Nerea', 'Pabl"
+],
+[
+6328,
+"o'].map((name, index) => ({ id: index"
+],
+[
+6402,
+" + 1, name }));\n  let expenses = [{"
+],
+[
+6479,
+" id: 1, concept: 'Alojami"
+],
+[
+6556,
+"ento en Cádiz', cents: 32000, pay"
+],
+[
+6627,
+"er: 1, shared: [1, 2, 3"
+],
+[
+6701,
+", 4] },\n    { id: 2, concept:"
+],
+[
+6772,
+" 'Gasolina', cents: 7450, pay"
+],
+[
+6847,
+"er: 2, shared: [1, 2, 3"
+],
+[
+6917,
+", 4] }, { id: 3, concept: "
+],
+[
+6987,
+"'Cena del sábado', cents: 8"
+],
+[
+7053,
+"695, payer: 3, shared: [1,"
+],
+[
+7118,
+" 3, 4] }];\n  let nextId ="
+],
+[
+7194,
+" 5, editingId = null, summary = '';\n  "
+],
+[
+7273,
+"const excluded = new Set(), MAX_PE"
+],
+[
+7350,
+"OPLE = 20;\n  const nameOf ="
+],
+[
+7424,
+" id => people.find(person => person.id === id).name;"
+],
+[
+7498,
+"\n  const say = text => { byId('message').textContent"
+],
+[
+7568,
+" = text; };\n  const element = (tag, text) =>"
+],
+[
+7643,
+" Object.assign(document.createElement(tag), {"
+],
+[
+7716,
+" textContent: text });\n  function addRow(list, text"
+],
+[
+7788,
+", ...actions) {\n    const row = element('li',"
+],
+[
+7858,
+" '');\n    row.append(element('span', text));"
+],
+[
+7926,
+"\n    for (const [label, onclick, id ="
+],
+[
+7994,
+" ''] of actions) row.append(Object."
+],
+[
+8065,
+"assign(element('button', label), { type: '"
+],
+[
+8138,
+"button', className: 'secondary', onclick, id }"
+],
+[
+8218,
+"));\n    byId(list).append(row);\n    return row"
+],
+[
+8295,
+";\n  }\n  function checkbox(person, checked"
+],
+[
+8368,
+", onChange, id = '') {\n    const label = element"
+],
+[
+8441,
+"('label', ''), box = Object.assign(element('"
+],
+[
+8517,
+"input', ''), { type: 'checkbox', chec"
+],
+[
+8586,
+"ked, id });\n    box.onchange = () => onCh"
+],
+[
+8656,
+"ange(box);\n    label.append(box, person.name);"
+],
+[
+8734,
+"\n    return label;\n  }\n  function computeBalances"
+],
+[
+8802,
+"() {\n    const balances = new Map(people.map("
+],
+[
+8875,
+"person => [person.id, 0]));\n    for (const"
+],
+[
+8947,
+" { id, cents, payer, shared } of expenses"
+],
+[
+9020,
+") {\n      const base = Math.floor(cents /"
+],
+[
+9094,
+" shared.length), remainder = cents % shared.length"
+],
+[
+9166,
+";\n      balances.set(payer, balances.get("
+],
+[
+9237,
+"payer) + cents);\n      shared.forEach(("
+],
+[
+9309,
+"personId, index) => balances.set(personId, balances"
+],
+[
+9387,
+".get(personId) - base - ((index + id) %"
+],
+[
+9455,
+" shared.length < remainder ? 1 : 0"
+],
+[
+9529,
+")));\n    }\n    return balances;\n  }\n  "
+],
+[
+9604,
+"// Menor número de pagos: separar"
+],
+[
+9669,
+" los saldos en el máximo número de gr"
+],
+[
+9745,
+"upos que sumen cero.\n  function"
+],
+[
+9807,
+" computeSettlements(balances) {"
+],
+[
+9883,
+"\n    const open = [...bal"
+],
+[
+9939,
+"ances].filter(([, cents]) => cents"
+],
+[
+9998,
+").map(([id, cents]) => ({"
+],
+[
+10066,
+" id, cents }));\n    const size = 1 "
+],
+[
+10132,
+"<< open.length, sums = new Float64Array"
+],
+[
+10199,
+"(size), groupCount = new Uint8Array"
+],
+[
+10276,
+"(size), transfers = [];\n    for (let mask"
+],
+[
+10354,
+" = 1; mask < size; mask++) {\n      "
+],
+[
+10433,
+"const lowest = mask & -mask;\n      s"
+],
+[
+10498,
+"ums[mask] = sums[mask ^"
+],
+[
+10563,
+" lowest] + open[31 - Math.clz"
+],
+[
+10640,
+"32(lowest)].cents;\n      for (let b"
+],
+[
+10717,
+"it = 1; bit <= mask; bit <<"
+],
+[
+10791,
+"= 1) if (mask & bit) groupCount"
+],
+[
+10868,
+"[mask] = Math.max(groupCount["
+],
+[
+10932,
+"mask], groupCount[mask ^ bit"
+],
+[
+11005,
+"]);\n      if (sums[mask] === 0)"
+],
+[
+11081,
+" groupCount[mask]++;\n    }\n    for"
+],
+[
+11155,
+" (let mask = size - 1, group = []; mask"
+],
+[
+11227,
+";) {\n      const target = groupCount[mask]"
+],
+[
+11301,
+" - (sums[mask] === 0 ? 1"
+],
+[
+11377,
+" : 0);\n      const index = open.findIndex"
+],
+[
+11449,
+"((entry, i) => mask & (1 << i)"
+],
+[
+11520,
+" && groupCount[mask ^ (1 << i"
+],
+[
+11593,
+")] === target);\n      group.push(open[index]);"
+],
+[
+11665,
+"\n      mask ^= 1 << index;\n      if"
+],
+[
+11740,
+" (sums[mask] === 0) { settleGro"
+],
+[
+11810,
+"up(group, transfers); group = []; }\n    }"
+],
+[
+11880,
+"\n    return transfers;\n  }\n  function settleG"
+],
+[
+11954,
+"roup(group, transfers) {\n    while (group."
+],
+[
+12027,
+"some(entry => entry.cents !== 0))"
+],
+[
+12101,
+" {\n      group.sort((a, b) => a.c"
+],
+[
+12173,
+"ents - b.cents);\n      const debtor = group["
+],
+[
+12245,
+"0], creditor = group[group.length - 1], c"
+],
+[
+12317,
+"ents = Math.min(-debtor.cents, cre"
+],
+[
+12391,
+"ditor.cents);\n      transfers.push({ from"
+],
+[
+12464,
+": debtor.id, to: creditor.id, c"
+],
+[
+12536,
+"ents });\n      debtor.cents += cents;\n      "
+],
+[
+12606,
+"creditor.cents -= cents;\n    }\n  "
+],
+[
+12680,
+"}\n  function changeShare(item, person, box) {"
+],
+[
+12753,
+"\n    if (!box.checked && item.shared.length"
+],
+[
+12824,
+" === 1) { box.checked = true; return say('El"
+],
+[
+12897,
+" gasto tiene que repartirse al menos entre"
+],
+[
+12969,
+" una persona.'); }\n    item.shared = people."
+],
+[
+13041,
+"filter(other => other === person ? box.checked : item"
+],
+[
+13115,
+".shared.includes(other.id)).map(other =>"
+],
+[
+13186,
+" other.id);\n    say(`${person.name} ${"
+],
+[
+13259,
+"box.checked ? 'entra en' : 'que"
+],
+[
+13331,
+"da fuera de'} «${item.concept}».`"
+],
+[
+13406,
+");\n    render();\n    byId(box.id).focus"
+],
+[
+13476,
+"();\n  }\n  function addExpenseRow(item"
+],
+[
+13551,
+") {\n    const isOpen = item.id === editing"
+],
+[
+13621,
+"Id, buttonId = 'edit-' + item."
+],
+[
+13693,
+"id;\n    const toggle = () => { editingId ="
+],
+[
+13767,
+" isOpen ? null : item.id; render(); by"
+],
+[
+13839,
+"Id(buttonId).focus(); };\n    const rem"
+],
+[
+13912,
+"ove = () => { expenses = expenses.filter("
+],
+[
+13985,
+"other => other !== item); say('Gasto borrado"
+],
+[
+14056,
+".'); render(); };\n    const text = `${item."
+],
+[
+14129,
+"concept}: ${euros(item.cents)}."
+],
+[
+14209,
+" Pagó ${nameOf(item.payer)"
+],
+[
+14278,
+"}. Entre ${item.shared.map(name"
+],
+[
+14345,
+"Of).join(', ')}.`;\n    const row"
+],
+[
+14428,
+" = addRow('expenses', text, [isOpen"
+],
+[
+14502,
+" ? 'Cerr"
+],
+[
+14553,
+"ar' : 'Reparto', toggle, butt"
+],
+[
+14605,
+"onId], ['Borrar', remove]);\n    "
+],
+[
+14672,
+"if (!isOpen) return;\n    const editor ="
+],
+[
+14745,
+" element('fieldset', '');\n    editor.append("
+],
+[
+14817,
+"element('legend', 'Quién participó'), ..."
+],
+[
+14890,
+"people.map(person => checkbox(person, item.sh"
+],
+[
+14962,
+"ared.includes(person.id), box => changeShare("
+],
+[
+15035,
+"item, person, box), `share-${person.id}`)"
+],
+[
+15109,
+"));\n    row.append(editor);\n  }\n  function"
+],
+[
+15180,
+" render() {\n    const previousPayer = Number(by"
+],
+[
+15252,
+"Id('payer').value), balances = computeBalances();"
+],
+[
+15326,
+"\n    for (const id of ['settlements', 'bal"
+],
+[
+15399,
+"ances', 'expenses', 'people', 'payer"
+],
+[
+15469,
+"']) byId(id).replaceChildren();\n    "
+],
+[
+15543,
+"byId('participants').replaceChildren(element('leg"
+],
+[
+15616,
+"end', 'Se reparte entre'));\n    by"
+],
+[
+15687,
+"Id('summaryLabel').hidden = true;"
+],
+[
+15759,
+"\n    byId('total').textContent = 'Total gast"
+],
+[
+15831,
+"ado: ' + euros(expenses.reduce(("
+],
+[
+15906,
+"sum, item) => sum + item.cents, 0"
+],
+[
+15977,
+"));\n    const lines = computeSettlements(balances"
+],
+[
+16050,
+").map(t => `${nameOf(t.from)"
+],
+[
+16122,
+"} paga ${euros(t.cents)} a "
+],
+[
+16195,
+"${nameOf(t.to)}`);\n    if"
+],
+[
+16266,
+" (!lines.length) lines.push('Las cu"
+],
+[
+16340,
+"entas están en paz.');\n    lines.forEach"
+],
+[
+16412,
+"(line => addRow('settlements', line));\n    summ"
+],
+[
+16484,
+"ary = ['Gastos del viaje', byId('"
+],
+[
+16552,
+"total').textContent, '', ...lines].join('"
+],
+[
+16625,
+"\\n');\n    for (const person of people) {\n      const"
+],
+[
+16699,
+" cents = balances.get(person.id);\n      addR"
+],
+[
+16772,
+"ow('balances', `${person.name}: ${cents"
+],
+[
+16844,
+" > 0 ? 'recibe ' + euros"
+],
+[
+16920,
+"(cents) : cents < 0 ? 'deb"
+],
+[
+16991,
+"e ' + euros(-cents) : 'en pa"
+],
+[
+17072,
+"z'}`);\n      addRow('people', person.name"
+],
+[
+17137,
+", ['Quitar', () => removePerson(person"
+],
+[
+17209,
+".id)]);\n      byId('payer').add(new"
+],
+[
+17282,
+" Option(person.name, person.id, false, person.id"
+],
+[
+17355,
+" === previousPayer));\n      byId('participants').append"
+],
+[
+17428,
+"(checkbox(person, !excluded.has(person"
+],
+[
+17500,
+".id), box => box.checked ? excluded.del"
+],
+[
+17576,
+"ete(person.id) : excluded.add(person.id"
+],
+[
+17644,
+")));\n    }\n    expenses.forEach(add"
+],
+[
+17717,
+"ExpenseRow);\n    if (!expenses."
+],
+[
+17789,
+"length) addRow('expenses', 'Todavía"
+],
+[
+17862,
+" no hay gastos.');\n  }\n  function removeP"
+],
+[
+17933,
+"erson(id) {\n    if (expenses.some("
+],
+[
+18007,
+"item => item.payer === id || item.shared.includes"
+],
+[
+18080,
+"(id))) return say(`No se puede quitar a"
+],
+[
+18151,
+" ${nameOf(id)}: figura en algún"
+],
+[
+18224,
+" gasto como pagador o participante.`);\n    say"
+],
+[
+18296,
+"(`${nameOf(id)} ya no está en"
+],
+[
+18368,
+" el grupo.`);\n    people = people.filter("
+],
+[
+18441,
+"person => person.id !== id);\n    render();\n  }"
+],
+[
+18514,
+"\n  byId('addExpense').onclick = () =>"
+],
+[
+18587,
+" {\n    const concept = byId('concept').value.tr"
+],
+[
+18658,
+"im(), match = byId('amount').value.trim()."
+],
+[
+18731,
+"match(/^(\\d{1,7})(?:["
+],
+[
+18804,
+".,](\\d{1,2}))?$/);"
+],
+[
+18876,
+"\n    const cents = match ? Number(match[1])"
+],
+[
+18948,
+" * 100 + Number((match[2] || '').pad"
+],
+[
+19021,
+"End(2, '0')) : 0;\n    "
+],
+[
+19093,
+"const shared = people.filter(person => !excluded."
+],
+[
+19163,
+"has(person.id)).map(person => person"
+],
+[
+19227,
+".id);\n    const error = !people.length"
+],
+[
+19294,
+" ? 'Añade primero a alguna"
+],
+[
+19375,
+" persona.' : !concept ? 'Esc"
+],
+[
+19448,
+"ribe el concepto del gasto.'\n      "
+],
+[
+19538,
+": !cents ? 'Escribe un import"
+],
+[
+19605,
+"e mayor que cero, por ejemplo 12"
+],
+[
+19674,
+",50.' : !shared"
+],
+[
+19740,
+".length ? 'Marca al menos a una persona para el reparto.' :"
+],
+[
+19818,
+" '';\n    if (error) return say(error);\n    exp"
+],
+[
+19891,
+"enses.push({ id: nextId++, concept,"
+],
+[
+19963,
+" cents, payer: Number(byId('payer').value"
+],
+[
+20035,
+"), shared });\n    byId('concept').value = byId"
+],
+[
+20108,
+"('amount').value = '';\n    excluded.clear"
+],
+[
+20180,
+"(); say('Gasto añadido.'); render();"
+],
+[
+20253,
+"\n  };\n  byId('addPerson').onclick"
+],
+[
+20325,
+" = () => {\n    const name = byId('personName').value"
+],
+[
+20396,
+".trim();\n    if (!name) return say('Esc"
+],
+[
+20469,
+"ribe un nombre.');\n    if (people.length >"
+],
+[
+20542,
+"= MAX_PEOPLE) return say(`"
+],
+[
+20615,
+"El grupo admite como máximo ${MAX_"
+],
+[
+20686,
+"PEOPLE} personas.`);\n    if ("
+],
+[
+20762,
+"people.some(person => person.name.toLowerCase"
+],
+[
+20832,
+"() === name.toLowerCase())) return say('"
+],
+[
+20904,
+"Ese nombre ya está en el grupo."
+],
+[
+20970,
+"');\n    people.push({ id: nextId++"
+],
+[
+21036,
+", name });\n    byId('personName').value = "
+],
+[
+21109,
+"''; say(`${name} se ha unido al grup"
+],
+[
+21187,
+"o.`); render();\n  };\n  byId('copy"
+],
+[
+21265,
+"').onclick = async () => {\n    const box = byId"
+],
+[
+21335,
+"('summary');\n    box.value = summary; byId"
+],
+[
+21408,
+"('summaryLabel').hidden = false; box."
+],
+[
+21482,
+"select();\n    try { await navigator.clipboard."
+],
+[
+21556,
+"writeText(summary); say('Resultado copiado"
+],
+[
+21628,
+".'); }\n    catch { say(document.execComm"
+],
+[
+21701,
+"and('copy') ? 'Resultado copiado"
+],
+[
+21770,
+".' : 'No se ha podido copi"
+],
+[
+21843,
+"ar. Copia a mano el texto selecc"
+],
+[
+21918,
+"ionado.'); }\n  };\n  for (const"
+],
+[
+21989,
+" [input, button] of [['concept', 'add"
+],
+[
+22062,
+"Expense'], ['amount', 'addEx"
+],
+[
+22137,
+"pense'], ['personName', 'addPer"
+],
+[
+22209,
+"son']]) byId(input).onkeydown = event"
+],
+[
+22282,
+" => { if (event.key === 'Enter') byId"
+],
+[
+22355,
+"(button).click(); };\n  render();\n</script>"
+],
+[
+22428,
+"\n</body>\n</html>"
+]
+]
+}
+]
+}
