@@ -19,6 +19,7 @@ export default defineConfig({
   forbidOnly: CI,
   workers: CI ? 2 : 6,
   timeout: CI ? 60_000 : 20_000,
+  expect: { timeout: CI ? 20_000 : 5_000 },
   reporter: [['line']],
   use: {
     baseURL: `http://localhost:${PORT}`,

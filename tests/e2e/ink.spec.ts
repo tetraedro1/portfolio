@@ -24,12 +24,28 @@ test('without WebGL2 it draws on a flat canvas', async ({ page }) => {
   expect((await nameInk(page)).blue).toBeGreaterThan(800);
 });
 
-test('with reduced motion the drawing is complete at once', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await page.locator('#ink[data-state="done"]').waitFor({ timeout: 1000 });
-  expect((await nameInk(page)).blue).toBeGreaterThan(800);
-});
+for (const [motion, steps] of [
+  ['reduce', ['done']],
+  ['no-preference', ['drawing', 'done']],
+] as const)
+  test(`with motion «${motion}» the ink goes through: ${steps.join(', ')}`, async ({ page }) => {
+    // what the canvas says of itself, and not how long it takes, which depends on the machine
+    await page.addInitScript(() => {
+      const seen: string[] = [];
+      Object.assign(window, { seen });
+      new MutationObserver(() => {
+        const state = document.getElementById('ink')?.dataset.state;
+        if (state && state !== seen.at(-1)) seen.push(state);
+      }).observe(document, { subtree: true, childList: true, attributeFilter: ['data-state'] });
+    });
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto('/');
+    await drawn(page);
+    expect(await page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(
+      steps,
+    );
+    expect((await nameInk(page)).blue).toBeGreaterThan(800);
+  });
 
 test('losing and restoring the graphics card keeps the drawing', async ({ page }) => {
   await page.goto('/');
