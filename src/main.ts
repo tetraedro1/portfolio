@@ -5,6 +5,7 @@ import { setUpTicket } from './jobs/ticket/view';
 import { setUpWorkshop } from './jobs/workshop/view';
 import { $ } from './util/dom';
 import { setUpCases } from './views/case';
+import { setUpCv } from './views/cv';
 import { setUpHome } from './views/home';
 import { Router } from './views/router';
 
@@ -14,6 +15,7 @@ pen.setStill(!motion.get());
 const router = new Router(pen);
 setUpHome(router);
 setUpCases(router);
+setUpCv();
 setUpParts(router);
 setUpTicket(router);
 setUpWorkshop(router);

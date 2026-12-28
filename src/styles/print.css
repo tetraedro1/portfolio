@@ -1,0 +1,90 @@
+/* Whatever is open, what prints is the CV, on one sheet of A4. */
+@page {
+  size: A4;
+  margin: 15mm 16mm 15mm 14mm;
+}
+
+@media print {
+  body {
+    min-height: 0;
+    font-size: 11pt;
+    line-height: 1.42;
+  }
+
+  body::before,
+  #ink,
+  header,
+  dialog,
+  .side,
+  .top,
+  #cv-actions,
+  .view:not(#hoja) {
+    display: none !important;
+  }
+
+  #hoja {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* the red margin of the notebook, also on paper */
+  #hoja .sheet {
+    display: block;
+    max-width: none;
+    min-height: 262mm;
+    padding: 0 0 0 9mm;
+    border-left: 0.3mm solid #e58f8e;
+    print-color-adjust: exact;
+  }
+
+  .sheet > * {
+    animation: none !important;
+  }
+
+  .cv {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+    gap: 6mm 10mm;
+    print-color-adjust: exact;
+  }
+
+  .cv-head {
+    padding-bottom: 4mm;
+  }
+
+  .cv-head .sign {
+    width: 36mm;
+  }
+
+  .cv-head h3 {
+    padding-right: 40mm;
+    font-size: 20pt;
+  }
+
+  .cv .big {
+    font-size: 12pt;
+  }
+
+  .claim {
+    font-size: 14pt;
+  }
+
+  .cv h4 {
+    margin-bottom: 2mm;
+    font-size: 12pt;
+  }
+
+  .cv-projects ul,
+  .cv-side {
+    gap: 4.5mm;
+  }
+
+  .cv a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cv dl div {
+    padding-block: 1mm;
+  }
+}

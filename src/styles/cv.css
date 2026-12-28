@@ -1,0 +1,126 @@
+.cv {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 30px 60px;
+}
+
+.ink-svg {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cv-head {
+  grid-column: 1 / -1;
+  position: relative;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.cv-head .sign {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 170px;
+}
+
+.cv-head h3 {
+  padding-right: 190px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 10px;
+}
+
+.cv-way {
+  grid-column: 1 / -1;
+}
+
+.claim {
+  font-size: 22px;
+  font-weight: 640;
+}
+
+.claim s {
+  text-decoration: line-through var(--red) 2px;
+}
+
+/* the word is there for screen readers and for copying; what is seen is the drawing */
+.written {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+}
+
+.written .ink-svg {
+  position: absolute;
+  bottom: -0.18em;
+  left: 0;
+  height: 1.75em;
+  stroke: var(--red);
+  stroke-width: 3;
+}
+
+.cv h4 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 640;
+}
+
+.cv h5 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 640;
+}
+
+.cv-projects ul,
+.cv-side {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.cv dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 3px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cv dd {
+  color: var(--soft);
+  text-align: right;
+}
+
+/* only on a screen: a sheet of A4 is also narrower than this */
+@media screen and (max-width: 899px) {
+  .cv {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cv-head .sign {
+    position: static;
+    width: 130px;
+  }
+
+  .cv-head h3 {
+    padding-right: 0;
+    font-size: 26px;
+  }
+
+  .cv .reach a,
+  .cv dd a,
+  .cv h5 a {
+    display: inline-block;
+    padding-block: 10px;
+  }
+}

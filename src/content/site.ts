@@ -7,6 +7,11 @@ export const INTRO =
   'Estoy terminando Ingeniería Informática en la UCLM y busco mi primer trabajo. No tengo ' +
   'experiencia en empresa; tengo tres cosas hechas que funcionan y puedo explicarte cada decisión.';
 
+/** For the CV: what the three cases have in common. */
+export const WAY_OF_WORKING =
+  'La IA escribe la mayor parte del código. Yo decido qué se hace, pongo los límites y ' +
+  'compruebo que el resultado es verdad.';
+
 /** Title, first line and the red note in the margin of every sheet. */
 export const SHEETS: Record<
   Exclude<ViewId, 'inicio'>,

@@ -3,19 +3,16 @@ import { INSIDE } from '../content/inside';
 import { CLAIM, INTRO, SHEETS } from '../content/site';
 import recording from '../content/recordings/tool.json';
 import type { CaseId, JobId, Profile, ViewId } from '../content/types';
-import { NAME } from '../ink/drawings';
-import { svgPath } from '../ink/smooth';
 import type { Recording } from '../jobs/workshop/recording';
 import { LAYERS, NODES } from '../net/network';
 import { renderCase } from './case';
 import { renderCv } from './cv';
 import { esc } from './html';
+import { signature } from './ink';
 import { renderInside } from './inside';
 import { renderParts, renderTicket, renderWorkshop } from './jobs';
 
 type SheetId = Exclude<ViewId, 'inicio'>;
-
-const signature = `<svg viewBox="-30 -330 800 345" aria-hidden="true"><path d="${svgPath(NAME)}"/></svg>`;
 
 function header(profile: Profile): string {
   return `<header>
@@ -80,7 +77,7 @@ export function renderPage(profile: Profile): string {
     pantalla: caseBody('pantalla'),
     bot: caseBody('bot'),
     equipo: caseBody('equipo'),
-    hoja: renderCv(profile),
+    hoja: renderCv(profile, CASES),
     cajon: '',
   };
   const sheets = (Object.keys(bodies) as SheetId[]).map((id) => sheet(id, bodies[id]));
