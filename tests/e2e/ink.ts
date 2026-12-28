@@ -9,7 +9,23 @@ export interface Clip {
 
 /** Waits until the pen has finished drawing. */
 export const drawn = (page: Page) =>
-  page.locator('#ink[data-state="done"]').waitFor({ timeout: 15000 });
+  page.locator('#ink[data-state="done"]').waitFor({ timeout: 30_000 });
+
+/**
+ * Writes down everything the canvas says of itself, «drawing» or «done», from the next load on.
+ * How long it takes depends on the machine; what it goes through does not.
+ */
+export async function inkStates(page: Page): Promise<() => Promise<string[]>> {
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    new MutationObserver(() => {
+      const state = document.getElementById('ink')?.dataset.state;
+      if (state && state !== seen.at(-1)) seen.push(state);
+    }).observe(document, { subtree: true, childList: true, attributeFilter: ['data-state'] });
+  });
+  return () => page.evaluate(() => (window as unknown as { seen: string[] }).seen);
+}
 
 /** Counts blue and red ink on the screen, and says where the blue one is. */
 export async function inkOn(page: Page, clip?: Clip) {

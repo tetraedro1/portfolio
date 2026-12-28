@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { drawn, inkOn } from './ink';
+import { drawn, inkOn, inkStates } from './ink';
 
 const open = (page: Page) => page.locator('.view:visible');
 const NODES = ['piezas', 'tique', 'taller', 'pantalla', 'bot', 'equipo', 'hoja'];
@@ -95,7 +95,9 @@ test('nothing sticks out sideways', async ({ page }) => {
 test('the switch stops the animations and is remembered', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Quitar animaciones' }).click();
+  const states = await inkStates(page);
   await page.reload();
   await expect(page.getByRole('button', { name: 'Poner animaciones' })).toBeVisible();
-  await page.locator('#ink[data-state="done"]').waitFor({ timeout: 1000 });
+  await drawn(page);
+  expect(await states()).toEqual(['done']);
 });
