@@ -28,7 +28,8 @@ test('whatever is typed, no amount turns into NaN', async ({ page }) => {
   for (const text of ['abc', '', '-', ',,,', '1.2.3', '9'.repeat(30)]) {
     await amount.fill(text);
     await amount.blur();
-    await expect(page.locator('#tique')).not.toContainText(/NaN|Infinity|undefined/);
+    await expect(page.locator('#sum-check')).not.toContainText(/NaN|Infinity|undefined/);
+    await expect(page.locator('#sum')).toHaveText(/^-?[\d.]+,\d\d €$/);
     expect(await amount.inputValue()).not.toMatch(/NaN|Infinity/);
   }
 });
