@@ -5,6 +5,7 @@ import { missing } from '../src/content/missing';
 import recording from '../src/content/recordings/tool.json';
 import type { Profile } from '../src/content/types';
 import { documentOf, type Recording, sealed } from '../src/jobs/workshop/recording';
+import { renderIcon } from '../src/render/ink';
 import { renderPage } from '../src/render/page';
 
 /** Runs before the first paint, so the sheets that are not open never flash. */
@@ -23,13 +24,20 @@ const POLICY = [
   "form-action 'none'",
 ].join('; ');
 
-/** Every version of the recorded tool, as a page of its own: tool/1.html, tool/2.html... */
-const tools = new Map(
-  (recording as unknown as Recording).steps.map((step, i) => [
+/** Files that are written by the code: the icon and every version of the recorded tool. */
+const files = new Map([
+  ['favicon.svg', renderIcon()],
+  ...(recording as unknown as Recording).steps.map((step, i): [string, string] => [
     `tool/${i + 1}.html`,
     sealed(documentOf(step)),
   ]),
-);
+]);
+
+/** The picture for when the link is shared. It needs the whole address, known only when publishing. */
+const sharing = (site = process.env.SITE_URL) =>
+  site
+    ? `<meta property="og:url" content="${site}" /><meta property="og:image" content="${new URL('og.png', site)}" /><meta name="twitter:card" content="summary_large_image" />`
+    : '';
 
 /** Turns the typed content into the HTML that is served. */
 export function pagePlugin(): Plugin {
@@ -44,13 +52,15 @@ export function pagePlugin(): Plugin {
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
-        const tool = tools.get(request.url?.slice(1) ?? '');
-        if (!tool) return next();
-        response.setHeader('Content-Type', 'text/html; charset=utf-8').end(tool);
+        const name = request.url?.slice(1) ?? '';
+        const file = files.get(name);
+        if (!file) return next();
+        const type = name.endsWith('.svg') ? 'image/svg+xml' : 'text/html; charset=utf-8';
+        response.setHeader('Content-Type', type).end(file);
       });
     },
     generateBundle() {
-      for (const [fileName, source] of tools) this.emitFile({ type: 'asset', fileName, source });
+      for (const [fileName, source] of files) this.emitFile({ type: 'asset', fileName, source });
     },
     transformIndexHtml: {
       order: 'pre',
@@ -60,7 +70,7 @@ export function pagePlugin(): Plugin {
           ? ''
           : `<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`;
         return html
-          .replace('<!-- head -->', () => `${policy}<script>${EARLY}</script>`)
+          .replace('<!-- head -->', () => `${policy}<script>${EARLY}</script>${sharing()}`)
           .replace('<!-- page -->', () => renderPage(readProfile()));
       },
     },

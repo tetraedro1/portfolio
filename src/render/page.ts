@@ -6,6 +6,7 @@ import type { CaseId, JobId, Profile, ViewId } from '../content/types';
 import type { Recording } from '../jobs/workshop/recording';
 import { LAYERS, NODES } from '../net/network';
 import { renderCase } from './case';
+import { contactLink, renderContact } from './contact';
 import { renderCv } from './cv';
 import { renderDrawer } from './drawer';
 import { esc } from './html';
@@ -17,15 +18,9 @@ type SheetId = Exclude<ViewId, 'inicio'>;
 
 function header(profile: Profile): string {
   return `<header>
-  <a id="logo" href="#inicio" aria-label="Álvaro, volver al inicio">${signature}</a>
-  <nav aria-label="Principal"><a href="#inicio">Inicio</a><a href="#hoja">Mi CV</a>${contact(profile)}</nav>
+  <h1><a id="logo" href="#inicio" aria-label="Álvaro, volver al inicio">${signature}</a></h1>
+  <nav aria-label="Principal"><a href="#inicio">Inicio</a><a href="#hoja">Mi CV</a>${contactLink(profile)}</nav>
 </header>`;
-}
-
-/** Without JavaScript it opens the mail program; with it, the contact dialog. */
-function contact(profile: Profile, className = ''): string {
-  const href = profile.email ? `mailto:${esc(profile.email)}` : '#hoja';
-  return `<a data-contact class="${className}" href="${href}">Escribirme</a>`;
 }
 
 function home(profile: Profile): string {
@@ -47,7 +42,7 @@ function home(profile: Profile): string {
       <h1 id="name"><span>Álvaro</span></h1>
       <h2 tabindex="-1">${esc(CLAIM.before)} <span id="fix"><s id="wrong">${esc(CLAIM.wrong)}</s> <ins class="hand">${esc(CLAIM.right)}</ins></span></h2>
       <p>${esc(INTRO)}</p>
-      <div class="act"><a class="btn" href="#hoja">Mi CV en una hoja</a>${contact(profile, 'btn line')}</div>
+      <div class="act"><a class="btn" href="#hoja">Mi CV en una hoja</a>${contactLink(profile, 'btn line')}</div>
     </div>
     <nav id="net" aria-label="Lo que he hecho">${net.join('')}</nav>
     <a id="drawer" class="link" href="#cajon">Cajón de inventos</a>
@@ -87,5 +82,6 @@ ${header(profile)}
 <main>
 ${home(profile)}
 ${sheets.join('\n')}
-</main>`;
+</main>
+${renderContact(profile)}`;
 }

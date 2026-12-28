@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
+    "dev": "vite --configLoader runner",
+    "build": "tsc --noEmit && vite build --configLoader runner",
+    "preview": "vite preview --configLoader runner",
+    "test": "vitest run --configLoader runner",
     "e2e": "playwright test",
-    "check": "tsc --noEmit && prettier --check . && vitest run"
+    "check": "tsc --noEmit && prettier --check . && npm test",
+    "size": "node scripts/check-size.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

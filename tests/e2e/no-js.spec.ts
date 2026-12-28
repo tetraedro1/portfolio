@@ -4,7 +4,7 @@ test.use({ javaScriptEnabled: false });
 
 test('without JavaScript every case and the CV can be read', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Álvaro', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Álvaro', level: 1, exact: true })).toBeVisible();
   await expect(page.getByText('devuelve una imagen antigua, sin avisar')).toBeVisible();
   await expect(page.getByText('restaba dos veces las comisiones')).toBeVisible();
   await expect(page.getByText('módulos ya cerrados')).toBeVisible();

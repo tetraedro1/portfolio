@@ -11,8 +11,12 @@ header {
   display: none;
 }
 
-#logo {
+header h1 {
   flex: 0 0 auto;
+}
+
+#logo {
+  display: block;
   margin-left: max(2vw, 20px);
 }
 

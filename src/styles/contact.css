@@ -1,0 +1,23 @@
+dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-top: 3px solid var(--red);
+  border-radius: 5px;
+  color: inherit;
+  box-shadow: 0 12px 50px #1a254a40;
+}
+
+dialog::backdrop {
+  background: #161a2673;
+}
+
+dialog .pile {
+  justify-items: start;
+  padding: 28px 30px 18px;
+}
+
+.address {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}

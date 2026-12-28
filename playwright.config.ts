@@ -31,7 +31,7 @@ export default defineConfig({
     ...BROWSER,
   },
   webServer: {
-    command: `npx vite build && npx vite preview --port ${PORT} --strictPort`,
+    command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
     port: PORT,
     reuseExistingServer: false,
     env: { PORTFOLIO_PROFILE: 'tests/fixtures/profile.json' },
