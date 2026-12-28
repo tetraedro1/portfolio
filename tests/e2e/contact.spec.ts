@@ -31,3 +31,13 @@ test('the dialog opens from any sheet, closes with Escape and stays on the sheet
   await page.getByRole('button', { name: 'Cerrar' }).click();
   await expect(page.getByRole('dialog')).toBeHidden();
 });
+
+test('going back closes the dialog', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#net a[href="#bot"]').click();
+  await page.getByRole('navigation').getByRole('link', { name: 'Escribirme' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('#inicio')).toBeVisible();
+  await expect(page.getByRole('dialog')).toBeHidden();
+});

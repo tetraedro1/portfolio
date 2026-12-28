@@ -72,7 +72,7 @@ export function renderDrawer(): string {
     ([id, name]) =>
       `<button type="button" role="tab" id="tab-${id}" data-opens="${id}" aria-controls="toy-${id}">${name}</button>`,
   );
-  return `<noscript><p class="me">Estos inventos necesitan JavaScript.</p></noscript>
+  return `<p class="me no-script">Estos inventos necesitan JavaScript.</p>
 <div id="tabs" role="tablist" aria-label="Inventos">${tabs.join('')}</div>
 <div class="cols">
   <div>${panel('mano', hand)}${panel('dentro', under)}${panel('terminal', terminal)}${panel('memoria', memory)}</div>

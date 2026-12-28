@@ -16,3 +16,11 @@ test('without JavaScript the links go to their place', async ({ page }) => {
   await page.locator('#net a[href="#equipo"]').click();
   await expect(page.locator('#equipo h2')).toBeInViewport();
 });
+
+test('without JavaScript the receipt still says whether it adds up', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#sum-check')).toContainText('Las líneas suman 72,60 €');
+  await expect(page.locator('#sum-check')).toContainText('No cuadra: sobran 5,00 €');
+  for (const job of ['piezas', 'tique', 'taller'])
+    await expect(page.locator(`#${job}`)).toContainText('necesita JavaScript');
+});

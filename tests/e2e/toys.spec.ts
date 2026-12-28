@@ -128,17 +128,67 @@ test('the points under the ink can be seen, and leaving puts the ink back', asyn
 test('the memory game listens, grows and ends', async ({ page }) => {
   await page.goto('/#cajon');
   await page.getByRole('tab', { name: 'Memoria' }).click();
+  // a key is lit for less time than a slow machine needs to answer, so the page takes note
+  await page.evaluate(() => {
+    const keys = document.getElementById('keys')!;
+    new MutationObserver(() => {
+      const on = keys.querySelector('.on');
+      if (on && !keys.dataset.lit) keys.dataset.lit = on.getAttribute('aria-label')!;
+    }).observe(keys, { subtree: true, attributeFilter: ['class'] });
+  });
   await page.getByRole('button', { name: 'Jugar' }).click();
   const note = page.locator('#song-note');
-  await expect(note).toHaveText('Ronda 1. Mira.');
-  const lit = page.locator('#keys .on');
-  await lit.waitFor();
-  const first = (await lit.getAttribute('aria-label'))!;
   await expect(note).toHaveText('Ronda 1. Te toca.');
+  const first = (await page.locator('#keys').getAttribute('data-lit'))!;
   await page.getByRole('button', { name: first, exact: true }).click();
   await expect(note).toHaveText('Ronda 2. Te toca.');
   const wrong = first === 'Pan' ? 'Flor' : 'Pan';
   await page.getByRole('button', { name: wrong, exact: true }).click();
   await expect(note).toContainText('Esa no era. Has aguantado 1 ronda. Tu récord: 1.');
   await expect(page.getByRole('button', { name: 'Jugar' })).toBeVisible();
+});
+
+test('an order to go somewhere does not drag back whoever has already left', async ({ page }) => {
+  await page.goto('/#cajon');
+  await page.getByRole('tab', { name: 'Terminal' }).click();
+  await page.getByRole('textbox', { name: 'Orden' }).fill('ir bot');
+  await page.keyboard.press('Enter');
+  await page.evaluate(() => (location.hash = 'equipo'));
+  await page.waitForTimeout(900);
+  await expect(page).toHaveURL(/#equipo$/);
+});
+
+test('starting the memory game leaves the keyboard on the keys', async ({ page }) => {
+  await page.goto('/#cajon');
+  await page.getByRole('tab', { name: 'Memoria' }).click();
+  await page.getByRole('button', { name: 'Jugar' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Pan' })).toBeFocused();
+});
+
+test('the sound stops when the tab is not looked at', async ({ page }) => {
+  await page.addInitScript(() => {
+    const Real = AudioContext;
+    window.AudioContext = class extends Real {
+      constructor() {
+        super();
+        Object.assign(window, { audio: this });
+      }
+    };
+  });
+  await page.goto('/#cajon');
+  await page.getByRole('tab', { name: 'Por dentro' }).click();
+  await page.getByRole('button', { name: 'Oír el bolígrafo' }).click();
+  const state = () =>
+    page.evaluate(() => (window as unknown as { audio: AudioContext }).audio.state);
+  await expect.poll(state).toBe('running');
+  const look = (hidden: boolean) =>
+    page.evaluate((value) => {
+      Object.defineProperty(document, 'hidden', { value, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
+  await look(true);
+  await expect.poll(state).toBe('suspended');
+  await look(false);
+  await expect.poll(state).toBe('running');
 });

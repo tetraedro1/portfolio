@@ -14,10 +14,13 @@ export function region(source: string, name: string): string {
   return inside.map((l) => l.slice(common)).join('\n');
 }
 
-export function renderInside({ what, file, region: name, canFail }: Inside, github: string | null) {
+export function renderInside(
+  { what, file, region: name, canFail }: Inside,
+  repository: string | null,
+) {
   const code = region(readFileSync(file, 'utf8'), name);
-  const link = github
-    ? `<p><a href="${esc(github)}/blob/main/${esc(file)}">Ver el archivo entero</a></p>`
+  const link = repository
+    ? `<p><a href="${esc(repository)}/blob/main/${esc(file)}">Ver el archivo entero</a></p>`
     : '';
   return `<details class="inside">
   <summary>Ver por dentro</summary>

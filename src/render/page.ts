@@ -64,8 +64,8 @@ function sheet(id: SheetId, body: string): string {
 const caseBody = (id: CaseId) => renderCase(CASES.find((c) => c.id === id)!);
 
 /** Everything inside <body>: the whole site can be read before any script runs. */
-export function renderPage(profile: Profile): string {
-  const inside = (id: JobId) => renderInside(INSIDE[id], profile.github);
+export function renderPage(profile: Profile, site?: string): string {
+  const inside = (id: JobId) => renderInside(INSIDE[id], profile.repository);
   const bodies: Record<SheetId, string> = {
     piezas: renderParts() + inside('piezas'),
     tique: renderTicket() + inside('tique'),
@@ -73,7 +73,7 @@ export function renderPage(profile: Profile): string {
     pantalla: caseBody('pantalla'),
     bot: caseBody('bot'),
     equipo: caseBody('equipo'),
-    hoja: renderCv(profile, CASES),
+    hoja: renderCv(profile, CASES, site),
     cajon: renderDrawer(),
   };
   const sheets = (Object.keys(bodies) as SheetId[]).map((id) => sheet(id, bodies[id]));

@@ -27,6 +27,7 @@ export class Memory {
     $('song-start').addEventListener('click', () => {
       this.song = new Song();
       $('song-start').hidden = true;
+      this.keys[0].focus();
       void this.play();
     });
   }

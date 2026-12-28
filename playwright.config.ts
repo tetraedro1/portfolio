@@ -11,12 +11,7 @@ const ARGS = [
 ];
 
 // painting the ink without a graphics card is ten times slower
-const BROWSER = CI
-  ? { launchOptions: { args: ARGS } }
-  : {
-      channel: 'chromium',
-      launchOptions: { args: [...ARGS, '--enable-gpu', '--ignore-gpu-blocklist'] },
-    };
+const GRAPHICS_CARD = CI ? [] : ['--enable-gpu', '--ignore-gpu-blocklist'];
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -28,7 +23,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
-    ...BROWSER,
+    // the whole browser: the light one that Playwright uses by default has no camera
+    channel: 'chromium',
+    launchOptions: { args: [...ARGS, ...GRAPHICS_CARD] },
   },
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,

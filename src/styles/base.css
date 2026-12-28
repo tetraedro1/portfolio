@@ -216,8 +216,16 @@ input {
   color: var(--blue);
 }
 
-.js .hand {
+/* `dry`: the graphics card has gone and there is no ink */
+.js:not(.dry) .hand {
   color: transparent;
+}
+
+.js .no-script {
+  display: none;
+}
+
+.js .hand {
   overflow: hidden;
   font-size: 13px;
   line-height: 1;

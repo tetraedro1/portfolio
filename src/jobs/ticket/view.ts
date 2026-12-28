@@ -2,13 +2,13 @@ import { RED } from '../../ink/route';
 import { copyFrom } from '../../util/clipboard';
 import { $, box } from '../../util/dom';
 import type { Router } from '../../views/router';
-import { check, safeCell, showCents, toCents } from './money';
+import { check, safeCell, showCents, toCents, verdict } from './money';
 import { TICKET } from './ticket';
 
 /** The AI read, the page adds up, the visitor corrects. */
 export function setUpTicket(router: Router): void {
   const fields = [...$('amounts').querySelectorAll('input')];
-  const verdict = $('sum-check').querySelector<HTMLElement>('.hand')!;
+  const note = $('sum-check').querySelector<HTMLElement>('.hand')!;
 
   function review(): void {
     const { sum, difference } = check(
@@ -16,13 +16,10 @@ export function setUpTicket(router: Router): void {
       TICKET.total,
     );
     $('sum').textContent = `${showCents(sum)} €`;
-    const off = `${showCents(Math.abs(difference))} €`;
-    const says = difference
-      ? `No cuadra: ${difference > 0 ? 'sobran' : 'faltan'} ${off}`
-      : 'Cuadra';
-    if (says === verdict.textContent) return;
-    verdict.textContent = says;
-    verdict.toggleAttribute('data-tick', !difference);
+    const says = verdict(difference);
+    if (says === note.textContent) return;
+    note.textContent = says;
+    note.toggleAttribute('data-tick', !difference);
     if (router.current === 'tique') router.redraw();
   }
 
@@ -44,7 +41,7 @@ export function setUpTicket(router: Router): void {
 
   router.on('tique', {
     red: (route) => {
-      if (!verdict.hasAttribute('data-tick')) route.pen(1.8, RED).ring(box($('sum')), 5);
+      if (!note.hasAttribute('data-tick')) route.pen(1.8, RED).ring(box($('sum')), 5);
     },
   });
   review();

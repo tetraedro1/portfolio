@@ -30,11 +30,11 @@ export const SHEETS: Record<
   taller: {
     title: 'Hacer una herramienta',
     lead: 'Una petición, dos cambios y un programa que funciona. Mira cómo lo escribió la IA y luego úsalo.',
-    margin: 'Antes de usarla en serio, la rompo a propósito.',
+    margin: 'Que funcione una vez no quiere decir que esté bien.',
   },
   pantalla: {
     title: 'Una app que lee la pantalla',
-    lead: 'Un programa de Windows que lee miles de datos de la pantalla de un móvil y comprueba cada uno.',
+    lead: 'Un programa de Windows que lee miles de datos de la pantalla de un emulador de Android y comprueba cada uno.',
     margin: 'Un hueco es mejor que un dato inventado.',
   },
   bot: {

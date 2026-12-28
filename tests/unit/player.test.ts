@@ -35,8 +35,10 @@ test('the tool cannot reach the network', () => {
   expect(html.indexOf('Content-Security-Policy')).toBeLessThan(html.indexOf('<title>'));
 });
 
-test('a document without a head cannot be sealed, so it is refused', () =>
-  expect(() => sealed('<p>x</p>')).toThrow());
+test('a document without a head cannot be sealed, so it is refused', () => {
+  expect(() => sealed('<p>x</p>')).toThrow();
+  expect(() => sealed('<html><header>x</header></html>')).toThrow();
+});
 
 test('the model has the name people use', () => {
   expect(modelName('claude-sonnet-5-6')).toBe('Claude Sonnet 5.6');

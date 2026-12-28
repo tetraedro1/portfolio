@@ -1,9 +1,10 @@
-import { showCents } from '../jobs/ticket/money';
+import { check, showCents, verdict } from '../jobs/ticket/money';
 import { TICKET } from '../jobs/ticket/ticket';
 import { modelName, type Recording } from '../jobs/workshop/recording';
 import { esc } from './html';
 
-const NEEDS_SCRIPT = '<noscript><p class="me">Este trabajo necesita JavaScript.</p></noscript>';
+/** Not a <noscript>: it also has to be seen when the script fails. */
+const NEEDS_SCRIPT = '<p class="me no-script">Este trabajo necesita JavaScript.</p>';
 
 export const renderParts = (): string => `${NEEDS_SCRIPT}<div class="cols">
   <div class="pile">
@@ -23,6 +24,10 @@ export const renderParts = (): string => `${NEEDS_SCRIPT}<div class="cols">
 
 export function renderTicket(): string {
   const { shop, date, total, lines } = TICKET;
+  const { sum, difference } = check(
+    lines.map((l) => l.read),
+    total,
+  );
   const printed = lines.map(
     (l) => `<div><dt>${esc(l.what)}</dt><dd>${showCents(l.printed)}</dd></div>`,
   );
@@ -30,7 +35,7 @@ export function renderTicket(): string {
     (l) => `<tr><th scope="row">${esc(l.what)}</th><td><input inputmode="decimal" maxlength="14"
       autocomplete="off" aria-label="Importe de ${esc(l.what)}" value="${showCents(l.read)}" /></td></tr>`,
   );
-  return `<div class="cols receipt-and-table">
+  return `${NEEDS_SCRIPT}<div class="cols receipt-and-table">
   <figure class="receipt">
     <figcaption><b>${esc(shop)}</b><br />Tique de ejemplo<br />${date}</figcaption>
     <dl>${printed.join('')}<div class="total"><dt>Total</dt><dd>${showCents(total)}</dd></div></dl>
@@ -41,9 +46,9 @@ export function renderTicket(): string {
       <tbody>${read.join('')}</tbody>
     </table>
     <div id="sum-check" role="status">
-      <span>Las líneas suman <b id="sum"></b></span>
+      <span>Las líneas suman <b id="sum">${showCents(sum)} €</b></span>
       <span>El tique dice ${showCents(total)} €</span>
-      <span class="hand"></span>
+      <span class="hand">${verdict(difference)}</span>
     </div>
     <div class="act"><button class="btn line" id="to-excel" type="button">Copiar para Excel</button></div>
     <p class="soft">El tique y la lectura son inventados, con un error puesto a propósito.</p>
@@ -57,10 +62,10 @@ export function renderWorkshop({ recordedAt, model, steps }: Recording): string 
     timeZone: 'UTC',
   });
   const requests = steps.map((step, i) => {
-    const current = i === steps.length - 1 ? 'aria-current' : '';
+    const current = i === steps.length - 1 ? 'aria-current="true"' : '';
     return `<li><button type="button" ${current}><b>${i ? `Cambio ${i}` : 'Petición'}</b> ${esc(step.request)}</button></li>`;
   });
-  return `<ol id="requests">${requests.join('')}</ol>
+  return `${NEEDS_SCRIPT}<ol id="requests">${requests.join('')}</ol>
 <div class="act">
   <button class="btn" id="replay" type="button">Ver cómo se hizo</button>
   <button class="btn line" id="flip" type="button">Ver el código</button>

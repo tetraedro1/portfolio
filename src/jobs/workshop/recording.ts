@@ -42,7 +42,7 @@ export function sealed(html: string): string {
     "script-src 'unsafe-inline'",
     "form-action 'none'",
   ].join('; ');
-  const head = /<head[^>]*>/i;
+  const head = /<head(\s[^>]*)?>/i;
   if (!head.test(html)) throw new Error('A document without <head> cannot be sealed');
   return html.replace(
     head,

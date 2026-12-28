@@ -11,7 +11,8 @@ export interface Profile {
   place: string | null;
   email: string | null;
   languages: string | null;
-  github: string | null;
+  /** The repository of this page, not the profile: «https://github.com/user/portfolio». */
+  repository: string | null;
   linkedin: string | null;
 }
 

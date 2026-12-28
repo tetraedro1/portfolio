@@ -24,7 +24,9 @@ export function setUpWorkshop(router: Router): void {
   }
 
   function choose(version: number): void {
-    requests.forEach((r, i) => r.toggleAttribute('aria-current', i === version));
+    for (const [i, request] of requests.entries())
+      if (i === version) request.setAttribute('aria-current', 'true');
+      else request.removeAttribute('aria-current');
     if (version === shown) return;
     shown = version;
     // a new frame: changing its address would fill the back button with versions
@@ -42,7 +44,10 @@ export function setUpWorkshop(router: Router): void {
   async function play(): Promise<void> {
     const mine = (replay = new AbortController());
     $('replay').textContent = 'Saltar al final';
-    const { steps } = await load();
+    const recording = await load().catch(() => null);
+    if (mine.signal.aborted) return;
+    if (!recording) return apologize();
+    const { steps } = recording;
     for (const [i, step] of steps.entries()) {
       if (mine.signal.aborted) return;
       choose(i);
@@ -53,6 +58,12 @@ export function setUpWorkshop(router: Router): void {
       if (i < last) await wait(PAUSE, mine.signal);
     }
     if (!mine.signal.aborted) stop();
+  }
+
+  function apologize(): void {
+    stop();
+    $('replay').textContent = 'No se ha podido descargar';
+    setTimeout(() => replay ?? stop(), 1900);
   }
 
   const write = (step: Recording['steps'][number], signal: AbortSignal) =>
@@ -78,12 +89,18 @@ export function setUpWorkshop(router: Router): void {
   $('flip').addEventListener('click', async () => {
     stop();
     const showCode = Boolean($('code').hidden);
-    if (showCode) $('code').textContent = documentOf((await load()).steps[shown]);
+    if (showCode) {
+      const recording = await load().catch(() => null);
+      if (!recording) return apologize();
+      $('code').textContent = documentOf(recording.steps[shown]);
+    }
     face(showCode);
     $('code').scrollTop = 0;
   });
   $('copy-tool').addEventListener('click', async () => {
-    void copyFrom($('copy-tool'), documentOf((await load()).steps[shown]));
+    const recording = await load().catch(() => null);
+    if (!recording) return apologize();
+    void copyFrom($('copy-tool'), documentOf(recording.steps[shown]));
   });
   requests.forEach((request, i) =>
     request.addEventListener('click', () => {

@@ -5,6 +5,6 @@
   "place": "Ciudad Inventada o en remoto",
   "email": "prueba@example.com",
   "languages": "Español nativo · Inglés B2",
-  "github": "https://github.com/ejemplo/portfolio",
+  "repository": "https://github.com/ejemplo/portfolio",
   "linkedin": null
 }

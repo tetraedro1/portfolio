@@ -2,7 +2,7 @@ import { gapName } from '../content/missing';
 import { CLAIM, SHEETS, WAY_OF_WORKING } from '../content/site';
 import type { Case, CaseId, Profile, ViewId } from '../content/types';
 import { esc, fill } from './html';
-import { handwritten, signature } from './ink';
+import { crossedOut, handwritten, signature } from './ink';
 
 export interface Skill {
   name: string;
@@ -26,20 +26,20 @@ export function skills(cases: Case[]): Skill[] {
 
 const data = (profile: Profile, key: keyof Profile) => fill(profile[key], gapName(key));
 
-function link(url: string | null, name: string): string {
+function link(url: string | null | undefined, name: string, className = ''): string {
   if (!url) return '';
   const shown = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-  return `<li>${name}: <a href="${esc(url)}">${esc(shown)}</a></li>`;
+  return `<li class="${className}">${name}: <a href="${esc(url)}">${esc(shown)}</a></li>`;
 }
 
-function contact(profile: Profile): string {
+function contact(profile: Profile, site?: string): string {
   const { email } = profile;
   const address = email
     ? `<a href="mailto:${esc(email)}">${esc(email)}</a>`
     : data(profile, 'email');
   return `<ul class="reach">
     <li>${address}</li><li>${data(profile, 'place')}</li>
-    ${link(profile.linkedin, 'LinkedIn')}${link(profile.github, 'Esta web')}
+    ${link(site, 'Portfolio', 'on-paper')}${link(profile.linkedin, 'LinkedIn')}${link(profile.repository, 'Código de esta web')}
   </ul>`;
 }
 
@@ -53,17 +53,18 @@ function skill({ name, usedIn }: Skill): string {
   return `<div><dt>${esc(name)}</dt><dd>${where.join(', ')}</dd></div>`;
 }
 
-export function renderCv(profile: Profile, cases: Case[]): string {
+/** `site`: where the page is published. Only the printed CV needs to say it. */
+export function renderCv(profile: Profile, cases: Case[], site?: string): string {
   return `<div class="act" id="cv-actions" hidden><button class="btn" id="print" type="button">Imprimir o guardar en PDF</button></div>
 <article class="cv" data-name="${esc(profile.fullName ?? '')}">
   <div class="cv-head">
     ${signature}
     <h3>${data(profile, 'fullName')}</h3>
     <p class="big">${data(profile, 'lookingFor')}</p>
-    ${contact(profile)}
+    ${contact(profile, site)}
   </div>
   <section class="cv-way">
-    <p class="claim">${esc(CLAIM.before)} <s>${esc(CLAIM.wrong)}</s> ${handwritten(CLAIM.right)}</p>
+    <p class="claim">${esc(CLAIM.before)} ${crossedOut(CLAIM.wrong)} ${handwritten(CLAIM.right)}</p>
     <p>${esc(WAY_OF_WORKING)}</p>
   </section>
   <section class="cv-projects"><h4>Lo que he hecho</h4><ul>${cases.map(project).join('')}</ul></section>

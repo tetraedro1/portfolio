@@ -26,12 +26,47 @@ for (const sheet of ['', '#bot', '#taller', '#hoja'])
     await expectCv(page);
   });
 
-test('printing while the line is moving gives the same page', async ({ page }) => {
-  await page.goto('/');
-  await drawn(page);
-  await page.evaluate(() => (location.hash = 'bot'));
-  await page.locator('#ink[data-state="drawing"]').waitFor();
-  await expectCv(page);
+for (const sheet of ['bot', 'hoja'])
+  test(`printing while «${sheet}» is still appearing gives the same page`, async ({ page }) => {
+    await page.goto('/');
+    await drawn(page);
+    await page.evaluate((id) => (location.hash = id), sheet);
+    await page.locator('#ink[data-state="drawing"]').waitFor();
+    await expectCv(page);
+  });
+
+test('a program reads the CV in order: who, how to reach them, and then the rest', async ({
+  page,
+}) => {
+  await page.goto('/#hoja');
+  const { text } = await printed(page);
+  const order = [
+    'Nombre Apellido Ficticio',
+    'Primer puesto como programador',
+    'prueba@example.com',
+    'Programo con IA para hacerlo bien',
+    'Lo que he hecho',
+    'Estudios',
+    'Idiomas',
+  ];
+  const at = order.map((piece) => text.replace(/\s+/g, ' ').indexOf(piece));
+  expect(at).toEqual([...at].sort((a, b) => a - b));
+  expect(at[0]).toBe(0);
+});
+
+test('a long job title does not run under the signature', async ({ page }) => {
+  await page.goto('/#hoja');
+  await page.emulateMedia({ media: 'print' });
+  await page.setViewportSize({ width: 680, height: 1000 });
+  const apart = await page.evaluate(() => {
+    const role = document.querySelector('.cv .big')!;
+    role.textContent = 'Primer puesto como programador, en prácticas o en plantilla '.repeat(3);
+    const text = document.createRange();
+    text.selectNodeContents(role);
+    const sign = document.querySelector('.cv .sign')!.getBoundingClientRect();
+    return [...text.getClientRects()].every((r) => r.right <= sign.left || r.top >= sign.bottom);
+  });
+  expect(apart).toBe(true);
 });
 
 test('the button prints, and the file is named after the person', async ({ page }) => {

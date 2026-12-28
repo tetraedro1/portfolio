@@ -62,3 +62,22 @@ test('what is typed in the tool is never run', async ({ page }) => {
   await expect(tool.getByText(/<img src=x/)).toBeVisible();
   await expect(tool.locator('img')).toHaveCount(0);
 });
+
+test('the version that is open is announced', async ({ page }) => {
+  await page.goto('/#taller');
+  const versions = page.locator('#requests button');
+  await expect(versions.nth(2)).toHaveAttribute('aria-current', 'true');
+  await versions.nth(0).click();
+  await expect(versions.nth(0)).toHaveAttribute('aria-current', 'true');
+  await expect(versions.nth(2)).not.toHaveAttribute('aria-current');
+});
+
+test('if the recording does not arrive it says so and can be tried again', async ({ page }) => {
+  await page.goto('/#taller');
+  await page.route('**/assets/tool-*.js', (route) => route.abort());
+  const button = page.locator('#replay');
+  await button.click();
+  await expect(button).toHaveText('No se ha podido descargar');
+  await expect(button).toHaveText('Ver cómo se hizo');
+  await expect(page.locator('#code')).toBeHidden();
+});

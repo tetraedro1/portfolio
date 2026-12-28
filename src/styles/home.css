@@ -33,6 +33,9 @@
 
 .js #name {
   aspect-ratio: 760 / 372;
+}
+
+.js:not(.dry) #name {
   color: transparent;
   font-size: 1px;
 }
@@ -50,7 +53,7 @@
   color: var(--soft);
 }
 
-.js #wrong {
+.js:not(.dry) #wrong {
   text-decoration: none;
 }
 

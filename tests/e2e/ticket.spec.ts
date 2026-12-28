@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { inkWidth } from '../../src/ink/route';
 import { drawn, inkOn } from './ink';
 
 test('finding the misread amount makes the receipt add up, in red', async ({ page }) => {
@@ -46,4 +47,16 @@ test('the table can be taken to a spreadsheet', async ({ page, context }) => {
     'Tornillos\t9,20',
     'Cinta aislante\t3,50',
   ]);
+});
+
+test('when it adds up there is a tick before the word', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#tique');
+  await page.getByRole('textbox', { name: 'Importe de Tornillos' }).fill('4,20');
+  const verdict = page.locator('#sum-check .hand');
+  await expect(verdict).toHaveText('Cuadra');
+  // the tick pushes the word to the right, past where it would end on its own
+  const { x, y, height } = (await verdict.boundingBox())!;
+  const clip = { x: x + inkWidth('Cuadra', 12) + 8, y, width: 20, height };
+  await expect.poll(async () => (await inkOn(page, clip)).red).toBeGreaterThan(5);
 });

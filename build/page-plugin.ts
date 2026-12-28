@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
-import { missing } from '../src/content/missing';
+import { missing, wrong } from '../src/content/missing';
 import recording from '../src/content/recordings/tool.json';
 import type { Profile } from '../src/content/types';
 import { documentOf, type Recording, sealed } from '../src/jobs/workshop/recording';
 import { renderIcon } from '../src/render/ink';
 import { renderPage } from '../src/render/page';
 
-/** Runs before the first paint, so the sheets that are not open never flash. */
-const EARLY = "document.documentElement.classList.add('js')";
+/** The only script inside the page. The policy lets it run because it knows its hash. */
+const EARLY = readFileSync('build/early.js', 'utf8');
 
 const POLICY = [
   "default-src 'none'",
@@ -46,6 +46,8 @@ export function pagePlugin(): Plugin {
   return {
     name: 'portfolio-page',
     buildStart() {
+      const mistakes = wrong(readProfile());
+      if (mistakes.length) this.error(`Check ${file}. It should be like: ${mistakes.join(', ')}`);
       const gaps = missing(readProfile());
       if (process.env.PUBLISH && gaps.length)
         this.error(`Not ready to publish. Fill in ${file}: ${gaps.join(', ')}`);
@@ -71,7 +73,7 @@ export function pagePlugin(): Plugin {
           : `<meta http-equiv="Content-Security-Policy" content="${POLICY}" />`;
         return html
           .replace('<!-- head -->', () => `${policy}<script>${EARLY}</script>${sharing()}`)
-          .replace('<!-- page -->', () => renderPage(readProfile()));
+          .replace('<!-- page -->', () => renderPage(readProfile(), process.env.SITE_URL));
       },
     },
   };

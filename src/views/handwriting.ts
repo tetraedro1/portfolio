@@ -27,8 +27,9 @@ export function layOut(view: HTMLElement): Handwritten[] {
 
 export function write(route: Route, { element, size, lines }: Handwritten): void {
   const { x, y } = box(element);
-  if (element.dataset.tick) route.tick(x + 2, y + size * 1.75, size * 1.5);
+  if (element.hasAttribute('data-tick')) route.tick(x + 2, y + size * 1.75, size * 1.5);
   route.text(lines, x + 1 + tickRoom(element, size), y + size * 1.85, size, LEADING);
 }
 
-const tickRoom = (element: HTMLElement, size: number) => (element.dataset.tick ? size * 2.3 : 0);
+const tickRoom = (element: HTMLElement, size: number) =>
+  element.hasAttribute('data-tick') ? size * 2.3 : 0;

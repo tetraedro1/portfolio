@@ -10,6 +10,7 @@ export function setUpContact(): void {
       dialog.showModal();
     });
   $('contact-close').addEventListener('click', () => dialog.close());
+  addEventListener('hashchange', () => dialog.close());
   // a click on the dark part is a click on the dialog itself
   dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
 

@@ -27,6 +27,10 @@ export class Stage {
     this.surface = gl
       ? new WebGLSurface(gl, bytes, changed)
       : new FlatSurface(canvas.getContext('2d')!);
+    // without a graphics card there is no ink: what was handwritten is read as text
+    const { classList } = document.documentElement;
+    canvas.addEventListener('webglcontextlost', () => classList.add('dry'));
+    canvas.addEventListener('webglcontextrestored', () => classList.remove('dry'));
     addEventListener('scroll', () => this.follow(), { passive: true });
   }
 

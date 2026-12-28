@@ -10,6 +10,9 @@ import { setUpCv } from './views/cv';
 import { setUpHome } from './views/home';
 import { Router } from './views/router';
 
+// again, in case the page had given up waiting
+document.documentElement.classList.add('js');
+
 const pen = new Pen($<HTMLCanvasElement>('ink'), document.querySelector('main')!);
 pen.setStill(!motion.get());
 

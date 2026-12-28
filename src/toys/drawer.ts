@@ -131,7 +131,10 @@ export class Drawer {
       log.scrollTop = log.scrollHeight;
     };
     const world: World = {
-      go: (sheet: ViewId) => void setTimeout(() => router.go(sheet), 500),
+      go(sheet: ViewId) {
+        // time to read the answer, unless the visitor has already gone somewhere else
+        setTimeout(() => router.current === 'cajon' && router.go(sheet), 500);
+      },
       write: (text) => {
         this.written = text;
         router.redraw();

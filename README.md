@@ -23,10 +23,11 @@ wrong, and a CV that prints on one sheet of A4.
 
 ## Rules it keeps
 
-- The text is in the HTML from the build, so it can be read without JavaScript.
+- The text is in the HTML from the build, so it can be read without JavaScript, or if the script fails.
 - No runtime dependencies, no cookies, no requests to other domains, and a strict content security
   policy.
-- Less than 200 kB compressed to open it, not counting the font. The build fails above that.
+- Less than 200 kB compressed to open it, not counting the font. `npm run size` fails above that, and
+  with it the CI.
 - No axe violations in any sheet, on a desktop or on a 360 px phone.
 - `prefers-reduced-motion` is respected and can also be changed on the page.
 - What is recorded says so, and what is made up says so.
@@ -44,12 +45,21 @@ npm run e2e                        # browser tests, desktop and phone
 npm run build && npm run size      # production build and its weight
 ```
 
-Personal data live in [`src/content/profile.json`](src/content/profile.json). Whatever is `null` shows
-as a red gap on the page, and a build with `PUBLISH=1` refuses to finish while a required one is
-missing.
-
+`node scripts/take-pictures.mjs` takes the pictures of this file and the one for shared links again.
 `node scripts/record-tool.mjs` records the tool again. It uses the Claude Code command line, so it
 needs an account.
+
+## Publishing it
+
+1. Fill in [`src/content/profile.json`](src/content/profile.json). Whatever is `null` shows as a red
+   gap, and a build with `PUBLISH=1` refuses to finish while a required one is missing. `repository`
+   is the address of the repository, like `https://github.com/user/portfolio`, not of the profile.
+   `repository` and `linkedin` are optional.
+2. In the settings of the repository, under Pages, choose GitHub Actions as the source.
+3. Every push to `main` is published if types, format, tests, weight and the search for secrets pass.
+
+Words that must never be on the page can be listed in `tests/private-words.local`, one per line. Git
+ignores that file and a test reads it.
 
 ## Where things are
 

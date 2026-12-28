@@ -57,6 +57,10 @@ export class Sound {
     source.connect(this.filter).connect(this.scratch).connect(this.volume);
     this.volume.connect(context.destination);
     source.start();
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) void context.suspend();
+      else if (this.playing) void context.resume();
+    });
     return context;
   }
 }
