@@ -4,7 +4,7 @@ import type { ViewId } from './types';
 export const CLAIM = { before: 'Programo con IA para hacerlo', wrong: 'rápido', right: 'bien' };
 
 export const INTRO =
-  'Estoy terminando Ingeniería Informática en la UCLM y busco mi primer trabajo. No tengo ' +
+  'Estudio Ingeniería Informática en la UCLM y busco mi primer trabajo. No tengo ' +
   'experiencia en empresa; tengo tres cosas hechas que funcionan y puedo explicarte cada decisión.';
 
 /** For the CV: what the three cases have in common. */
