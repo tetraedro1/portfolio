@@ -134,7 +134,7 @@ export class Route {
   artOf(name: string, x: number, y: number, size: number, backwards = false): this {
     if (!Object.hasOwn(DRAWINGS, name)) return this;
     const strokes = DRAWINGS[name as DrawingId];
-    return this.art(backwards ? strokes.map((s) => s.toReversed()) : strokes, x, y, size);
+    return this.art(backwards ? strokes.map((s) => [...s].reverse()) : strokes, x, y, size);
   }
 
   mark(name: string, draw: () => void): this {

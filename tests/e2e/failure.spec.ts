@@ -17,7 +17,7 @@ test('if the script does not arrive the page can be read', async ({ page }) => {
 });
 
 test('if the browser is too old for the script the page can be read', async ({ page }) => {
-  await page.addInitScript(() => Reflect.deleteProperty(Array.prototype, 'toReversed'));
+  await page.addInitScript(() => Reflect.deleteProperty(Object, 'hasOwn'));
   await page.goto('/');
   await expectReadable(page);
 });

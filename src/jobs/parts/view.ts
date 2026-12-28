@@ -234,8 +234,8 @@ function drawNetwork(
     const thick = 0.4 + strength * answer.chance * 2.2;
     // there and back, so the pen does not have to cross the drawing
     if (j % 2) {
-      route.pen(thick).stroke(outOf.toReversed(), { lift: true });
-      route.pen(thin).stroke(into.toReversed());
+      route.pen(thick).stroke([...outOf].reverse(), { lift: true });
+      route.pen(thin).stroke([...into].reverse());
     } else {
       route.pen(thin).stroke(into, { lift: j === 0 });
       route.pen(thick).stroke(outOf);

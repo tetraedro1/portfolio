@@ -55,6 +55,7 @@ test('when it adds up there is a tick before the word', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Importe de Tornillos' }).fill('4,20');
   const verdict = page.locator('#sum-check .hand');
   await expect(verdict).toHaveText('Cuadra');
+  await verdict.scrollIntoViewIfNeeded();
   // the tick pushes the word to the right, past where it would end on its own
   const { x, y, height } = (await verdict.boundingBox())!;
   const clip = { x: x + inkWidth('Cuadra', 12) + 8, y, width: 20, height };
