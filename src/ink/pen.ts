@@ -1,16 +1,15 @@
-import { FlatSurface } from './flat';
 import { firstDifference, join, type Line, measure, slice } from './measure';
 import { Pace } from './pace';
 import type { Route } from './route';
 import { amendTime, type Run, writingTime } from './run';
 import { Springs } from './springs';
-import { STRIDE, type Surface } from './surface';
-import { WebGLSurface } from './webgl';
+import { Stage } from './stage';
+import { STRIDE } from './surface';
 import { clamp, easeInOut, easeOut, mix } from '../util/math';
 
-/** The canvas is this much taller than the window at each end, so scrolling is free. */
-const SPARE = 320;
 const FALL_SECONDS = 2.4;
+/** Pixels per second at which the pen makes the most noise. */
+const FAST = 9000;
 
 /**
  * One pen and one line. What you see is a stretch of that line, so changing
@@ -23,6 +22,8 @@ export class Pen {
   bare = false;
   /** Width of the pulse that runs along a finished line; 0 for none. */
   pulse = 0;
+  /** Told on every frame how fast the tip is moving, from 0 to 1. */
+  onWrite: ((speed: number) => void) | null = null;
 
   private line: Line | null = null;
   private from = 0;
@@ -33,28 +34,22 @@ export class Pen {
   private readonly count: number;
   private readonly points: Float32Array;
   private readonly springs: Springs;
-  private readonly surface: Surface;
+  private readonly stage: Stage;
   private readonly pointer = { x: -1e4, y: -1e4, force: 0 };
   private readonly pace = new Pace();
   private falling = 0;
 
-  private top = 0;
-  private height = 0;
   private time = 0;
   private lastFrame = 0;
   private awakeUntil = 0;
   private looping = false;
 
-  constructor(
-    private readonly canvas: HTMLCanvasElement,
-    private readonly page: HTMLElement,
-  ) {
+  constructor(canvas: HTMLCanvasElement, page: HTMLElement) {
     const small = Math.min(innerWidth, innerHeight) < 600;
     this.count = small ? 9000 : 13000;
     this.points = new Float32Array(this.count * STRIDE);
     this.springs = new Springs(this.count);
-    this.surface = this.createSurface();
-    addEventListener('scroll', () => this.follow(), { passive: true });
+    this.stage = new Stage(canvas, page, this.points.byteLength, () => this.wake(120));
     addEventListener('pointermove', (e) => this.nudge(e.clientX, e.clientY), { passive: true });
   }
 
@@ -118,21 +113,7 @@ export class Pen {
 
   /** Matches the canvas to the window and the page. */
   fit(): void {
-    const width = document.documentElement.clientWidth;
-    const pageHeight = this.page.offsetHeight || innerHeight;
-    const density = this.pace.struggling ? 1 : Math.min(devicePixelRatio || 1, 2.5);
-    this.height = Math.min(innerHeight + SPARE * 2, Math.max(pageHeight, innerHeight));
-    const pixels = {
-      width: Math.round(width * density),
-      height: Math.round(this.height * density),
-    };
-    if (this.canvas.width !== pixels.width || this.canvas.height !== pixels.height) {
-      Object.assign(this.canvas, pixels);
-      this.canvas.style.width = `${width}px`;
-      this.canvas.style.height = `${this.height}px`;
-    }
-    this.surface.resize(width, this.height, density);
-    this.place(this.wantedTop());
+    this.stage.fit(this.pace.struggling);
   }
 
   highlight(part: string | null): void {
@@ -184,36 +165,6 @@ export class Pen {
     this.wake();
   }
 
-  private createSurface(): Surface {
-    const gl = this.canvas.getContext('webgl2', {
-      antialias: false,
-      premultipliedAlpha: true,
-      powerPreference: 'low-power',
-    });
-    return gl
-      ? new WebGLSurface(gl, this.points.byteLength, () => this.wake())
-      : new FlatSurface(this.canvas.getContext('2d')!);
-  }
-
-  private wantedTop(): number {
-    const lowest = Math.max(0, this.page.offsetHeight - this.height);
-    return Math.round(clamp(scrollY - SPARE, 0, lowest));
-  }
-
-  /** The canvas scrolls with the page, and only moves when it is about to run out. */
-  private follow(): void {
-    const wanted = this.wantedTop();
-    const atAnEnd = wanted === 0 || wanted >= this.page.offsetHeight - this.height - 1;
-    if (Math.abs(wanted - this.top) > SPARE * 0.55 || (atAnEnd && wanted !== this.top))
-      this.place(wanted);
-  }
-
-  private place(top: number): void {
-    this.top = top;
-    this.canvas.style.top = `${top}px`;
-    this.wake(120);
-  }
-
   private readonly frame = (now: number): void => {
     // after a pause the first frame counts as a normal one
     const elapsed = this.lastFrame ? Math.max(0, now - this.lastFrame) / 1000 : 0.016;
@@ -221,13 +172,15 @@ export class Pen {
     this.lastFrame = now;
     const dt = Math.min(0.04, elapsed);
     this.time += dt;
+    const before = this.to;
     if (this.run) this.advance(this.run, Math.min(0.3, elapsed));
+    this.onWrite?.(this.run ? clamp(Math.abs(this.to - before) / elapsed / FAST) : 0);
     this.pointer.force *= Math.exp(-dt * 5);
     this.falling = Math.max(0, this.falling - dt);
 
     const swinging = this.fill(dt);
-    this.surface.draw(this.points, this.to > this.from ? this.count : 0, this.bare);
-    this.canvas.dataset.state = this.run ? 'drawing' : 'done';
+    const seen = this.to > this.from ? this.count : 0;
+    this.stage.draw(this.points, seen, this.bare, this.run ? 'drawing' : 'done');
 
     const active =
       this.run || swinging || this.beating || this.falling || this.pointer.force > 0.01;
@@ -271,9 +224,9 @@ export class Pen {
     const { line, springs, points, count, pointer } = this;
     const { x, y, w, c, at } = line;
     const pushed = !this.still && pointer.force > 0.01;
-    const local = { ...pointer, y: pointer.y + scrollY - this.top };
+    const { top, floor } = this.stage;
+    const local = { ...pointer, y: pointer.y + scrollY - top };
     const falling = this.falling > 0.4;
-    const floor = innerHeight + scrollY - this.top - 8;
     const beating = this.beating && !this.run;
     const beat = ((this.time * 0.11) % 1) * line.length;
     const part = this.highlighted ? line.parts[this.highlighted] : undefined;
@@ -288,7 +241,7 @@ export class Pen {
       const last = next - 1;
       const t = clamp((s - at[last]) / (at[next] - at[last] || 1));
       const px = mix(x[last], x[next], t);
-      const py = mix(y[last], y[next], t) - this.top;
+      const py = mix(y[last], y[next], t) - top;
       if (pushed) springs.push(i, px, py, local, dt);
       if (falling) springs.fall(i, py, floor, dt);
       if (springs.settle(i, dt, falling)) swinging = true;

@@ -19,5 +19,15 @@ setUpCv();
 setUpParts(router);
 setUpTicket(router);
 setUpWorkshop(router);
+
+let drawer: Promise<unknown> | null = null;
+router.on('cajon', {
+  enter() {
+    drawer ??= import('./toys/drawer')
+      .then(({ Drawer }) => new Drawer(router))
+      // without a connection it can be tried again
+      .catch(() => (drawer = null));
+  },
+});
 router.start();
 document.documentElement.classList.add('ready');

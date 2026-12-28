@@ -7,6 +7,7 @@ import type { Recording } from '../jobs/workshop/recording';
 import { LAYERS, NODES } from '../net/network';
 import { renderCase } from './case';
 import { renderCv } from './cv';
+import { renderDrawer } from './drawer';
 import { esc } from './html';
 import { signature } from './ink';
 import { renderInside } from './inside';
@@ -78,7 +79,7 @@ export function renderPage(profile: Profile): string {
     bot: caseBody('bot'),
     equipo: caseBody('equipo'),
     hoja: renderCv(profile, CASES),
-    cajon: '',
+    cajon: renderDrawer(),
   };
   const sheets = (Object.keys(bodies) as SheetId[]).map((id) => sheet(id, bodies[id]));
   return `<canvas id="ink" aria-hidden="true"></canvas>

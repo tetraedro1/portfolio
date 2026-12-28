@@ -4,7 +4,11 @@ const PORT = 4173;
 const CI = Boolean(process.env.CI);
 
 // A sandboxed frame runs in its own process, and Chromium's phone emulation forgets to scale it
-const ARGS = ['--disable-features=IsolateSandboxedIframes'];
+const ARGS = [
+  '--disable-features=IsolateSandboxedIframes',
+  // a green picture with a moving ball instead of the real camera
+  '--use-fake-device-for-media-stream',
+];
 
 // painting the ink without a graphics card is ten times slower
 const BROWSER = CI
